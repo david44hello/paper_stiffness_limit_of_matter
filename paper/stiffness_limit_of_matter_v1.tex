@@ -1,0 +1,574 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Quantum Mechanics Caps How Stiff Matter Made of Electrons and Nuclei Can Be},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Etot}{E_{\mathrm{tot}}}
+\newcommand{\Eint}{E_{\mathrm{int}}}
+
+\title[How stiff matter can be]{Quantum Mechanics Caps How Stiff Matter Made of Electrons and Nuclei Can Be}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 81V70, 80A10, 85A15}
+\keywords{bulk modulus, equation of state, Coulomb systems, virial theorem, speed of sound, dense hydrogen, solar interior, stellar pulsation}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25592989}{December 24, 2026, 08:30 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PNHQZ.FNWLQ}{mathpreprints.org/PNHQZ.FNWLQ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+How strongly can matter resist compression? We know of no general law that sets a limit, and prove one. For nonrelativistic electrons and nuclei with Coulomb forces, in any phase and at any temperature and density, the adiabatic bulk modulus in equilibrium, wherever it is defined, never exceeds $2P-\tfrac29E/V$, where $P$ is the pressure and $E/V$ the energy density counted from separated charges at rest. In other words, only Coulomb attraction can make such matter stiffer than a monatomic ideal gas at the same pressure, and by at most one ninth of the density of Coulomb energy. Averaged over directions, the shear stiffness and the stiffness that sets the speed of sound obey limits of the same kind, a rigorous counterpart, valid under pressure, to a much discussed estimate of the greatest possible speed of sound. The proof takes a few lines and rests on quantum mechanics and Coulomb's law alone: at fixed entropy, $EV^{1/3}$ is a concave function of $V^{-1/3}$. The limit of the bulk modulus also holds with thermal radiation, with Newtonian gravity and, where the energy is bounded from below and large systems have a thermodynamic limit, with relativistic kinetic energy. A nonrelativistic monatomic ideal gas, thermal radiation and a classical Coulomb crystal reach it, so no limit of this form that covers these three systems has better constants. The Sun comes close to the limit: in a standard model, with the usual estimate of the Coulomb energy, 97 percent of the mass has more than 99 percent of the stiffness that the law allows. In shocked deuterium the measured speed of sound is 75 to 87 percent of what the law allows at the same pressure and density, with errors of about ten percent. The law makes predictions where experiments do not reach. Two known states of equal entropy bound the pressure at this entropy at all densities between them, without a model of the matter. For hydrogen at the entropy of Jupiter, two states at 200~GPa and 32~TPa leave near 4~g/cm$^3$ a range of about 7 percent if they are known exactly, and of about 19 percent if we allow for errors of about one percent and a small mismatch of entropy (for at least 95 percent of the random draws that the law allows). In Newtonian gravity, the fundamental radial tone of a stable, spherical, nonrotating star made of such matter, with no pressure at its surface, has a highest possible pitch, set by its binding energy and moment of inertia alone, and the standard model of a fully convective star rings within two percent of it. The limit is far from tight for ordinary solids, whose inner electrons dominate the energy.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PNHQZ.FNWLQ}{mathpreprints.org/PNHQZ.FNWLQ} and \href{https://github.com/david44hello/paper_stiffness_limit_of_matter/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 08:30 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25592989}{doi:10.5281/zenodo.25592989} (latest \href{https://doi.org/10.5281/zenodo.25592988}{25592988}) \textperiodcentered{} \href{https://github.com/david44hello/paper_stiffness_limit_of_matter/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+The resistance of matter to compression decides how large planets are, how stars vibrate and how fast sound travels. It is known from measurements, and beyond their reach from models of the equation of state. The models are constrained by a few exact statements. Thermodynamic stability requires that the bulk modulus is not negative. The virial theorem ties the pressure to the kinetic and the Coulomb energy \cite{Fock1930,Slater1933,Loewdin1959}. Both leave open how stiff matter can be. For the speed of sound in condensed matter an upper limit in terms of fundamental constants has been proposed \cite{Trachenko2020}; its authors call the derivation approximate, and it does not include the effect of pressure.
+
+This paper proves an upper limit for matter made of electrons and nuclei with Coulomb forces between them, whatever its composition, phase, temperature and density. The kinetic energy is the nonrelativistic one. The relativistic form $\sqrt{p^2c^2+m^2c^4}-mc^2$ is covered as well, where the energy is bounded from below and, for matter in bulk, the thermodynamic limit exists (Section~\ref{sec:theory}). Nuclear forces and the finer relativistic corrections are left out; Section~\ref{sec:scope} says where that matters.
+
+\medskip
+\noindent\textbf{The law.} Let $E(S,V)$ be the internal energy of given numbers of particles in equilibrium at entropy $S$ in a region of volume $V$ and fixed shape, counted from the state in which all charges are far apart and at rest. Then, at fixed $S$,
+\begin{equation}
+  E\,V^{1/3}\ \text{ is a concave function of }\ V^{-1/3}.
+  \label{eq:law}
+\end{equation}
+With the pressure $P=-(\partial E/\partial V)_S$, the energy density $u=E/V$ and the adiabatic bulk modulus $B_S=-V(\partial P/\partial V)_S$ this is, wherever $B_S$ exists, the same as
+\begin{equation}
+  B_S\ \le\ 2P-\tfrac29\,u ,
+  \label{eq:intro}
+\end{equation}
+or, in words, along an isentrope the quantity $(3P-u)/\rho^{5/3}$ never increases with the density $\rho$. The virial theorem gives the limit a form without any zero of energy: for nonrelativistic particles, with the density $u_{\mathrm C}$ of the Coulomb energy,
+\begin{equation}
+  B_S\ \le\ \tfrac53P-\tfrac19\,u_{\mathrm C} .
+  \label{eq:introc}
+\end{equation}
+A monatomic ideal gas has $B_S=\tfrac53P$. So, within matter where gravity can be neglected, only Coulomb attraction, $u_{\mathrm C}<0$, can make matter stiffer than an ideal gas at the same positive pressure, and by at most one ninth of the density of the Coulomb energy.
+
+\medskip
+\noindent\textbf{Why it is true.} We explain it for nonrelativistic particles. Take the state of the matter in a box and dilate it, all distances by the same factor. The dilated state is a possible state of the matter in the larger or smaller box, with the same entropy. Its kinetic energy has changed like $V^{-2/3}$ and its Coulomb energy like $V^{-1/3}$. The true state at the new volume has at most this energy. So the true energy curve lies below a known curve that touches it, and it can bend upward no more than that curve does. The same argument for all states at once gives \eqref{eq:law}: divided by $V^{-1/3}$, the energy of each dilated state is a straight line as a function of $V^{-1/3}$, and the lowest of many straight lines is concave. With relativistic kinetic energy the lines become concave curves, and the conclusion is the same.
+
+\medskip
+\noindent\textbf{What follows.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item No limit of the form \eqref{eq:intro} that covers the following systems has better constants, because each of them reaches the limit: a nonrelativistic ideal gas at any degree of degeneracy, with $u=\tfrac32P$ and $B_S=\tfrac53P$; black-body radiation and an ultrarelativistic gas, with $u=3P$ and $B_S=\tfrac43P$; and a crystal of classical point charges in a uniform background (Section~\ref{sec:theory}).
+\item One known state bounds the pressure at all higher densities along its isentrope, from above and, for nonrelativistic particles, from below, and two known states of equal entropy bound it everywhere between them. Moreover, any two equilibrium states of the same nonrelativistic matter at positive temperatures obey an inequality in $V$, $T$, $P$ and $E$ alone, which tests simulations without derivatives or entropies (Section~\ref{sec:theory}).
+\item For matter without radiation, the shear modulus and the modulus of longitudinal sound, averaged over directions, have limits of the same form. They hold for long waves, except in piezoelectric crystals, and for metastable matter as well, as long as its structure is kept (Section~\ref{sec:theory}).
+\item In Newtonian gravity, the frequency $\omega_0$ of the adiabatic breathing mode of a spherical, nonrotating star or planet that is made of such matter and has no pressure at its surface obeys $\omega_0^2\le2|\Etot|/I$, where $\Etot$ is its total energy and $I=\int\rho r^2\dd V$ (Section~\ref{sec:stars}). Neutron stars are not covered, since nuclear forces act in their cores.
+\item Matter comes close to the limit in the Sun and in the deep interior of giant planets. In shocked deuterium the measured speed of sound lies 13 to 25 percent below it (Section~\ref{sec:matter}). For ordinary solids the limit is far from the measured values, since $u$ contains the large energy of the inner electrons.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{What is old and what is new.} The tools are classical. Fock used the dilation of a trial state to derive the virial theorem \cite{Fock1930}. That a ground-state energy is a concave function of a parameter that enters the Hamiltonian linearly was used for Coulomb systems by Thirring and by Narnhofer and Thirring \cite{Thirring1975,NarnhoferThirring1975}. For the electron gas in a uniform background, scaling and concavity in $\hbar^2\rho^{1/3}$ are standard in the mathematical literature \cite{LiebNarnhofer1975,LewinLiebSeiringer2018,Csirik2026}. Johnson used the virial theorem to bound the compression of matter by a single shock \cite{Johnson1999}. For static Coulomb solids Chugunov found that the shear modulus, averaged over directions, is exactly $-\tfrac2{15}$ of the density of Coulomb energy \cite{Chugunov2021}; our limit for the shear modulus contains this value as a case of equality. For stars, the estimate of $\omega_0$ by a uniform dilation goes back to Ledoux \cite{Ledoux1945}; it contains the adiabatic exponent, which the law eliminates. We have not found the limit \eqref{eq:intro}, or its consequences (b) to (d), in the literature.
+
+
+\section{The law and its consequences}\label{sec:theory}
+
+\subsection{Setting}\label{sec:setting}
+
+We consider $N$ particles with masses $m_i>0$ and charges $q_i$, of any statistics and spin, in the region $L\Omega$. All of them, also the nuclei, are point charges. Here $\Omega\subset\mathbb R^3$ is a bounded open set of volume one, so $V=L^3$ is the volume. We write
+\[
+a=V^{-1/3}=1/L .
+\]
+The Hamiltonian is
+\begin{equation}\label{eq:H}
+H_L=\sum_{i=1}^Nt_i(p_i)+U,\qquad U=\sum_{i<j}\frac{q_iq_j}{|x_i-x_j|},
+\end{equation}
+where $p_i^2=-\hbar^2\Delta_i$ with Dirichlet conditions at the walls. The kinetic energy is one of
+\begin{align*}
+\text{(NR)}\quad t_i(p)&=\frac{p^2}{2m_i}, &
+\text{(R)}\quad t_i(p)&=\sqrt{p^2c^2+m_i^2c^4}-m_ic^2 .
+\end{align*}
+In case (R) the square root is taken of the operator $p_i^2$. We assume that $H_L$ is bounded below for every $L$. This always holds in case (NR) for finite $N$; in case (R) the charges must not be too large. A state is a density matrix $\varrho$ with the statistics of the particles and with finite $\Tr\varrho\,p_i^2$ in case (NR) and finite $\Tr\varrho\,|p_i|$ in case (R); its Coulomb energy is then finite too. Its entropy is $S(\varrho)=-k_{\mathrm B}\Tr\varrho\ln\varrho$. The energy at given entropy is
+\begin{equation}\label{eq:E}
+E(S,V)=\inf\{\Tr\varrho H_L:\ S(\varrho)\ge S\}.
+\end{equation}
+Its zero is fixed by \eqref{eq:H}: \emph{all particles are at rest and far apart from each other}. This zero matters, because $E$ itself enters the law. For hydrogen, for example, the energy of a gas of cold atoms is $-13.6$~eV per atom. Pressure and adiabatic bulk modulus are
+\[
+P=-\frac{\partial E}{\partial V}\Big|_S,\qquad B_S=-V\frac{\partial P}{\partial V}\Big|_S ,\qquad \Gamma_1=\frac{B_S}{P}\ \ (P>0),
+\]
+and $u=E/V$ is the energy density. The numbers of particles of each kind and the shape $\Omega$ are kept fixed in all derivatives. No nuclear reactions take place.
+
+\subsection{Concavity}
+
+\begin{theorem}\label{thm:concave}
+In the cases (NR) and (R) the function $a\mapsto E(S,a^{-3})/a$ is concave on $(0,\infty)$ for every $S$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item The dilation $(D_L\psi)(y)=L^{3N/2}\psi(Ly)$ maps the wave functions on $L\Omega$ onto those on $\Omega$. It is unitary, respects the statistics and multiplies each momentum by a number. So $\varrho\mapsto D_L\varrho D_L^*$ is a one-to-one map between the states on the two regions, and it does not change the entropy.
+\item Under this map $p_i$ becomes $ap_i$ and $1/|x_i-x_j|$ becomes $a/|y_i-y_j|$. For a state $\varrho$ on $\Omega$ the energy divided by $a$ is therefore
+\begin{equation}\label{eq:F}
+F_\varrho(a)=\sum_i\Tr\varrho\,\frac{t_i(ap_i)}a+\Tr\varrho\,U .
+\end{equation}
+\item For each number $p\ge0$ the function $a\mapsto t_i(ap)/a$ is concave. In case (NR) it is the linear function $ap^2/2m_i$. In case (R), with $x=ap/(m_ic)$ and $s=\sqrt{1+x^2}$, it equals $pc\,g(x)$ with $g(x)=(s-1)/x$. Its derivative $g'(x)=1/(s(s+1))$ decreases with $x$.
+\item By the spectral theorem $\Tr\varrho\,t_i(ap_i)/a$ is an average of the functions in (3) over $p$. So $F_\varrho$ is concave.
+\item By (1) and (2), $E(S,a^{-3})/a=\inf F_\varrho(a)$, where the infimum is over all states on $\Omega$ with $S(\varrho)\ge S$. This set does not depend on $a$. An infimum of concave functions is concave.\qedhere
+\end{enumerate}
+\end{proof}
+
+\medskip\noindent\textbf{What may be added.} The proof allows every further energy that becomes proportional to $a$ under the dilation, because it adds a constant to $F_\varrho$. Examples are Newtonian gravity between the particles, a uniform background of charge, and black-body radiation in the same region, whose photon energies are proportional to $1/L$ and whose entropy is part of $S$. A magnetic field that is frozen into the matter, $B\propto L^{-2}$, is also allowed: its vector potential scales like $1/L$, so $p-qA$ scales like $p$ and takes its place in $t_i$, and the energy of the field scales like $1/L$. The energy of the spins in the field is left out here, because with it $3P-u$ could become negative (Corollary~\ref{cor:stiff}). \emph{Not} covered are forces with a fixed length, such as nuclear forces, the finite size of nuclei, screened interactions and pseudopotentials, fixed external fields, and the Dirac equation, whose contact and spin terms scale like $a^3$.
+
+\medskip\noindent\textbf{Matter in bulk.} The theorem carries over to the limit of many particles. Let $F(T,V)=\inf_\varrho[\Tr\varrho H_L-T\,S(\varrho)]$ be the free energy, and use the variables $a$ and $\tau=T/a$. By \eqref{eq:F}, $F/a$ is the infimum over $\varrho$ of $F_\varrho(a)-\tau S(\varrho)$, so it is \emph{jointly} concave in $(a,\tau)$. For neutral systems of electrons and nuclei of fixed composition in case (NR), the free energy per particle has a limit $f(T,v)$ at fixed volume $v$ per particle \cite{LebowitzLieb1969,LiebLebowitz1972}. Limits of concave functions are concave, so with $b=v^{-1/3}$ the function $f/b$ is jointly concave in $(b,T/b)$. The bulk energy per particle at the entropy $s$ per particle is $e=\sup_T[f+Ts]$, hence $e/b=\sup[f/b+(T/b)\,s]$ over all $T/b\ge0$. The supremum of a jointly concave function over one of its variables is concave in the other. So $e/b$ is a concave function of $b$ at fixed $s$, which is the theorem for matter in bulk. Phase transitions do no harm: concavity holds across them. Black-body radiation adds a negative constant times $T^4/b^3$ to $f$, hence the same constant times $(T/b)^4$ to $f/b$, which is again jointly concave. In case (R) the argument holds wherever the limit of the free energy exists; for free particles it does.
+
+\subsection{The limit of stiffness}
+
+\begin{corollary}\label{cor:stiff}
+Wherever $E$ is twice differentiable in $V$,
+\begin{equation}\label{eq:stiff}
+B_S\le2P-\frac29\,\frac EV .
+\end{equation}
+For $P>0$ this is $\Gamma_1\le2-\frac29E/(PV)$. At $P=0$ it is $B_SV\le\frac29|E|$. For matter in stable equilibrium the isothermal modulus obeys the same limit, since then $B_T\le B_S$. Without a second derivative, and with one-sided first derivatives where necessary, $(3PV-E)V^{2/3}$ never decreases when matter expands at constant entropy. Moreover $3P-u\ge0$.
+\end{corollary}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item Let $G(a)=E/a$ at fixed $S$. From $V=a^{-3}$ we get $\dd V/\dd a=-3V/a$, hence $a\,\partial_aE=3PV$ and $a^2\,\partial_a^2E=9B_SV-12PV$.
+\item $G'=(3PV-E)/a^2$. A concave function has a nonincreasing slope, and $a$ falls when $V$ grows. This is the last statement.
+\item $a^3G''=a^2\,\partial_a^2E-2a\,\partial_aE+2E=9B_SV-18PV+2E\le0$. This is \eqref{eq:stiff}.
+\item Each function $t_i(ap)/a$ in \eqref{eq:F} does not decrease with $a$, so neither does $G$. Hence $3PV-E=a^2G'\ge0$.\qedhere
+\end{enumerate}
+\end{proof}
+
+The combination $3P-u$ has a simple meaning. In case (NR) the virial theorem gives $3PV=2K+U$, where $K$ and $U$ are now the mean kinetic and Coulomb energies, so $3P-u=K/V$ is the density of kinetic energy. With it the law reads
+\begin{equation}\label{eq:stiffk}
+B_S\le\frac43P+\frac29\,(3P-u)=\frac{10}9\,\frac KV+\frac49\,\frac UV ,
+\end{equation}
+where the last form holds in case (NR); black-body radiation with the energy density $u_{\mathrm{rad}}$ adds $\frac49u_{\mathrm{rad}}$ to it. There is also a form without $E$, and so without a zero of energy. Let $u_{\mathrm C}=U/V$ be the density of Coulomb energy, negative where attraction wins. Then, with $u_{\mathrm{rad}}=0$ if there is no radiation,
+\begin{equation}\label{eq:coulomb}
+B_S\le\frac53P-\frac19\,(u_{\mathrm C}+u_{\mathrm{rad}}),\qquad\text{that is,}\qquad \Gamma_1\le\frac53+\frac{|u_{\mathrm C}|-u_{\mathrm{rad}}}{9P}\quad\text{for }P>0\ge u_{\mathrm C}.
+\end{equation}
+\emph{Only Coulomb attraction can make matter stiffer than an ideal gas, and by at most one ninth of the density of Coulomb energy.} (A further energy proportional to $a$, such as gravity between the particles if it is counted in $H_L$, would enter like $u_{\mathrm C}$.) To derive \eqref{eq:coulomb}, let $v_i=t_i'(p_i)$. The virial theorem, $3PV=\langle\sum p_iv_i\rangle+U+u_{\mathrm{rad}}V$, gives $3PV-E=\langle\sum(p_iv_i-t_i)\rangle$. Since $t_i\ge\frac12p_iv_i$, with equality in case (NR), this is at most $\frac12\langle\sum p_iv_i\rangle=\frac12(3P-u_{\mathrm C}-u_{\mathrm{rad}})V$. Insert it in the first form of \eqref{eq:stiffk}.
+
+By step (3) the distance to the limit is $2P-\frac29u-B_S=-a^3G''/(9V)$. Terms of $E$ proportional to $a^2$ and to $a$ do not contribute to it. These are the kinetic energy of an ideal gas and the Coulomb energy to first order. The distance measures how much the state does \emph{more} than follow the dilation. Matter is close to the limit where the two terms dominate not only the energy but also its second derivative. A small energy that changes quickly with the volume, for example near a transition, can still make the distance large.
+
+\begin{proposition}[Best constants]\label{prop:best}
+Suppose that $B_S\le\alpha P-\beta u$ holds for the monatomic ideal gas in case (NR), for black-body radiation, and for a crystal of point charges in a uniform neutral background. Then $\beta\ge\frac29$ and $\alpha=\frac43+3\beta$, and for every state in Theorem~\ref{thm:concave} the right side is at least as large as that of \eqref{eq:stiff}.
+\end{proposition}
+\begin{proof}
+(1) Radiation has $u=3P>0$ and $B_S=\frac43P$, so $\alpha-3\beta\ge\frac43$. (2) The crystal with classical charges at zero temperature belongs to Theorem~\ref{thm:concave} as the limit of large masses, in which the kinetic energy vanishes. It has $E\propto a$, so $u=3P<0$ and $B_S=\frac43P$. Now $P<0$, so $\alpha-3\beta\le\frac43$. (3) The ideal gas has $u=\frac32P$ and $B_S=\frac53P$, so $\alpha-\frac32\beta\ge\frac53$. With $\alpha=\frac43+3\beta$ this is $\beta\ge\frac29$. (4) Then $\alpha P-\beta u=\frac43P+\beta(3P-u)$, and $3P-u\ge0$ by Corollary~\ref{cor:stiff}. (The crystal has a negative bulk modulus and is no stable material by itself. It serves only to show that no other constants are possible.)
+\end{proof}
+The three systems of comparison belong to Theorem~\ref{thm:concave} with the additions named above, a class that is wider than electrons and nuclei alone. For electrons and nuclei alone, at positive pressure and in case (NR), the constant $\frac19$ in the form \eqref{eq:coulomb} cannot be replaced by a smaller constant $c$ either. Any number of electrons and the same number of protons at $S=0$ show it. Let $ka^2$ be their lowest kinetic energy. It is reached when both kinds of particles fill the same orbitals. Then their charge densities cancel, only the exchange energies remain, and the mean Coulomb energy of this state is $-wa$ with $w>0$. The state gives $G(a)\le ka-w$. Since $K\ge ka^2$, it follows that $U=aG-K\le-wa$. Now suppose that $B_S\le\frac53P-c\,U/V$ with $c<\frac19$ held at all high densities at which $B_S$ exists. Then the identity in step (3) of the proof of Corollary~\ref{cor:stiff} and $3PV=2K+U$ would give $a^3G''\le(1-9c)\,U\le-(1-9c)\,wa$. The slope $G'=K/a^2$ never rises and is at least $k$, so integration from $a$ to infinity gives $G'(a)\ge k+(1-9c)\,w/a$. So $G(a)-ka$ would grow at least like $(1-9c)\,w\ln a$, against $G(a)\le ka-w$. For hydrogen in bulk the same lines hold for the energy per particle, with $a^{-3}$ the volume per particle, $U=aG-a^2G'$ and $-wa$ the exchange energy of the two ideal gases. (At a corner of $G$ the slope falls even more. The pressure is positive at high density, because for given numbers of particles $|U|$ is at most of the order of $\sqrt K$, and in bulk because the energy per particle is bounded from below.)
+
+\subsection{What one or two known states say about all others}
+
+Let a state with density $\rho_1$, pressure $P_1$ and energy density $u_1$ be known, and let $y=\rho/\rho_1$. We follow the isentrope through this state. Let $k_1$ be the density of kinetic energy of the \emph{ideal} gas of the same particles, with the same spins, at the density $\rho_1$ and the same total entropy. This is the smallest kinetic energy that a state of this entropy can have. For this bound we leave out magnetic fields, and with this first choice of $k_1$ radiation as well, because photons would carry a part of the entropy. A weaker but simpler choice for bulk matter is the value for the electrons alone at zero temperature, with their number density $n_1$,
+\[
+k_1=\frac3{10}(3\pi^2)^{2/3}\frac{\hbar^2}{m_e}\,n_1^{5/3}.
+\]
+
+\begin{corollary}[One state]\label{cor:band}
+For $y\ge1$,
+\begin{equation}\label{eq:upper}
+P\le\Bigl(2P_1-\frac23u_1\Bigr)y^{5/3}+\Bigl(\frac23u_1-P_1\Bigr)y^{4/3},
+\end{equation}
+and in case (NR)
+\begin{equation}\label{eq:lower}
+P\ge\frac23\,k_1\,y^{5/3}+\frac13\,(u_1-k_1)\,y^{4/3}.
+\end{equation}
+If $E$ is also convex in $V$, as it is for bulk matter in equilibrium, then $P\ge P_1$.
+\end{corollary}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item With $G=E/a$ we have $3PV=a^2G'+aG$. We need bounds on $G'$ and $G$ for $a\ge a_1$.
+\item Concavity gives $G'(a)\le G'(a_1)$ and $G(a)\le G(a_1)+G'(a_1)(a-a_1)$. Insert $G'(a_1)=(3P_1-u_1)V_1/a_1^2$ and $G(a_1)=u_1V_1/a_1$ in (1), and use $a/a_1=y^{1/3}$, $V_1/V=y$. This is \eqref{eq:upper}.
+\item In case (NR) let $\kappa=k_1V_1/a_1^2$. The kinetic energy of every state $\varrho$ on $\Omega$ with entropy at least $S$ is at least $\kappa$. So each function $F_\varrho(a)-\kappa a$ is nondecreasing, and so is their infimum $G(a)-\kappa a$. Hence $G'(a)\ge\kappa$ and $G(a)\ge G(a_1)+\kappa(a-a_1)$. Insert in (1).
+\item If $E$ is convex in $V$, then $P$ does not fall under compression.\qedhere
+\end{enumerate}
+\end{proof}
+
+The three numbers $\rho_1,P_1,u_1$ are what a shock experiment delivers: density and pressure are measured, and the energy follows from the relation of Hugoniot, $E_1-E_0=\frac12(P_1+P_0)(V_0-V_1)$, if the energy $E_0$ of the cold material is counted from separated charges.
+
+\begin{corollary}[Two states]\label{cor:two}
+Let two states on one isentrope be known, with $a_1<a_2$, values $G_j=E_j/a_j$ and slopes $G_j'=(3P_jV_j-E_j)/a_j^2$; at a corner, $G_1'$ is the slope to the right of $a_1$ and $G_2'$ the slope to the left of $a_2$. For $a_1<a<a_2$ let
+\[
+g=\min\{G_1+G_1'(a-a_1),\ G_2-G_2'(a_2-a)\},\qquad \sigma=\frac{G_2-G_1}{a_2-a_1},\qquad g_0=G_1+\sigma(a-a_1).
+\]
+Then
+\[
+\min\Bigl\{g_0+a\sigma,\ g+a\,\frac{G_2-g}{a_2-a}\Bigr\}\ \le\ \frac{3PV}a\ \le\ g+a\,\frac{g-G_1}{a-a_1}.
+\]
+The bounds cannot be improved if nothing but the two states and Theorem~\ref{thm:concave} is used. If $E$ is also convex in $V$, then $P_1\le P\le P_2$ as well.
+\end{corollary}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item $3PV/a=G(a)+aG'(a)$. Concavity gives $g_0\le G(a)\le g$ (above the chord, below both tangents) and
+\[
+\frac{G_2-G(a)}{a_2-a}\le G'(a)\le\frac{G(a)-G_1}{a-a_1}.
+\]
+These bounds of $G'(a)$ contain the end slopes: because of $G(a)\le g$ the right side is at most $G_1'$ and the left side at least $G_2'$.
+\item The upper bound for $G'$ grows with $G(a)$, so the largest value of $G+aG'$ is at $G(a)=g$.
+\item With the lower bound for $G'$, the sum $G+a(G_2-G)/(a_2-a)$ is a linear function of $G$. Its smallest value on $[g_0,g]$ is at one of the two ends. At $G=g_0$ the lower bound for $G'$ is $\sigma$.
+\item The bounds cannot be improved. For each of them there is a concave function $f$ that consists of straight pieces, passes through the two known points, has slopes at most $G_1'$ at $a_1$ and at least $G_2'$ at $a_2$, and reaches the bound at $a$ with its slope on one side of $a$. Its end slopes may differ from the given ones. But for small $\delta>0$ the smallest of $f+\delta$ and the two tangents is concave and has the given values and slopes at both ends. At $a$, or at a distance of order $\delta$ from it, it has the slope of $f$ and differs from $f$ by at most $\delta$, so it comes as close to the bound as one likes. The bounds depend continuously on $a$, so this suffices.\qedhere
+\end{enumerate}
+\end{proof}
+
+At a corner of $G$ the pressure would fall under compression, which bulk matter does not allow. With the convexity of $E$ as a further condition the bounds of Corollary~\ref{cor:two} remain true, but they need not be the best ones.
+
+Both corollaries follow one isentrope. If the temperature is known, there is an inequality between \emph{any} two states, and it needs neither derivatives nor the entropy.
+
+\begin{corollary}[Any two states]\label{cor:pair}
+In case (NR) let two equilibrium states of the same particles have the values $a_j=V_j^{-1/3}$, $T_j>0$, $P_j$ and $E_j$, and let $K_j=3P_jV_j-E_j$ and $U_j=2E_j-3P_jV_j$ be their kinetic and Coulomb energies. Then
+\begin{equation}\label{eq:pair}
+\Bigl(\frac{a_1^2}{T_1}-\frac{a_2^2}{T_2}\Bigr)\Bigl(\frac{K_1}{a_1^2}-\frac{K_2}{a_2^2}\Bigr)+\Bigl(\frac{a_1}{T_1}-\frac{a_2}{T_2}\Bigr)\Bigl(\frac{U_1}{a_1}-\frac{U_2}{a_2}\Bigr)\le0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item By \eqref{eq:F} the free energy obeys
+\[
+-\frac FT=\sup_\varrho\Bigl[S(\varrho)-\frac{a^2}T\,\Tr\varrho\,\mathcal T-\frac aT\,\Tr\varrho\,U\Bigr],\qquad \mathcal T=\sum_i\frac{p_i^2}{2m_i}\ \text{on }\Omega .
+\]
+This is a supremum of affine functions of $x=a^2/T$ and $w=a/T$. So $-F/T$ is a convex function of $(x,w)$.
+\item Its supremum is attained at the equilibrium state. So $-(K/a^2,\,U/a)$ is a gradient of it, or, at a phase transition, a subgradient.
+\item The gradients $g_1,g_2$ of a convex function at two points $z_1,z_2$ obey $(z_1-z_2)\cdot(g_1-g_2)\ge0$.\qedhere
+\end{enumerate}
+\end{proof}
+
+At equal volumes \eqref{eq:pair} says that the energy grows with the temperature. In general it contains the limit of stiffness and the stability against heating at once. It is suited for simulations, which deliver $P$ and $E$ but not the entropy. There $V$, $E$, $K$ and $U$ may be taken per particle, also from cells with different numbers of particles, as far as the values stand for bulk matter: its free energy per particle has the same convexity.
+
+\subsection{Shear and the speed of sound}
+
+A dilation is not the only strain that acts on positions and momenta in a simple way. Let $F$ be a real $3\times3$ matrix with $\det F>0$. The unitary map that belongs to $x\mapsto Fx$ takes $x_i-x_j$ to $F(x_i-x_j)$ and $p$ to $F^{-\mathsf T}p$. We write $\varrho_F$ for the image of a state $\varrho$. It has the same entropy.
+
+The matter need not be in its state of least energy. Diamond, for example, is only metastable at low pressure. We therefore fix which states count. For each $F$ near $1$ let $\mathcal C_F$ be a set of states of the strained piece with entropy at least $S$, such that $\varrho_F\in\mathcal C_F$ for every $\varrho\in\mathcal C_1$. Let $E(F)$ be the least energy in $\mathcal C_F$. Three choices are of interest: (i) all states, which gives matter in equilibrium; (ii) the states of a given structure, in which each nucleus stays in a cell around its site and the cells follow the strain; (iii) the states in which the positions of the nuclei are distributed as in the strained original, so that only the electrons can adjust. The moduli in case (iii) are called unrelaxed. The elastic constants of a solid belong to choice (ii): in full equilibrium, choice (i), a large body adapts to the new shape of its container and has no shear stiffness.
+
+For unit vectors $n$ and $m\perp n$ let
+\[
+M_n=\frac1V\,\frac{\dd^2}{\dd\varepsilon^2}E(1+\varepsilon\,n n^{\mathsf T})\Big|_{0},\qquad
+\mu_{n,m}=\frac1V\,\frac{\dd^2}{\dd\varepsilon^2}E(1+\varepsilon\,m n^{\mathsf T})\Big|_{0},
+\]
+and let $B_S$ and the pressure be defined with the same $E(F)$ for $F=\lambda1$. For waves so long that the matter always has the energy $E(F)$, these are the moduli of plane waves along $n$: a displacement $w\cos(\kappa\,n\cdot x)$ makes the local strain $\varepsilon\propto\sin(\kappa\,n\cdot x)$, the terms linear in $\varepsilon$ average to zero, and the quadratic ones give $\rho\,\omega^2=\kappa^2M_n$ for $w\parallel n$ and $\kappa^2\mu_{n,m}$ for $w\parallel m$, if $w$ is a direction of polarization. (Piezoelectric crystals are an exception, since long waves in them carry an electric field that $E(F)$ does not contain.) Let $M$ and $\mu$ be the averages of these \emph{moduli} (not of the wave speeds) over all $n$ and $m$. In isotropic matter there is only one value of each, $\mu$ is the shear modulus, $M=B_S+\frac43\mu$, and $\rho c_L^2=M$ for longitudinal sound.
+
+\begin{theorem}\label{thm:shear}
+Let $E(F)$ be twice differentiable at $F=1$ and let its least energy there be reached by a state with Coulomb energy $U$. Then in the cases (NR) and (R), without radiation,
+\begin{equation}\label{eq:shear}
+B_S\le\frac53P-\frac19\,\frac UV,\qquad
+\mu\le P-\frac7{15}\,\frac UV,\qquad
+M\le3P-\frac{11}{15}\,\frac UV .
+\end{equation}
+In case (NR), where $U/V=2u-3P$, these are
+\begin{equation}\label{eq:shearu}
+B_S\le2P-\frac29u,\qquad \mu\le\frac{12}5P-\frac{14}{15}u,\qquad M\le\frac{26}5P-\frac{22}{15}u .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item Let $\varrho\in\mathcal C_1$ be the state that reaches the least energy. Then $\varrho_F\in\mathcal C_F$, so $E(F)\le\Tr\varrho_FH$, with equality at $F=1$. The difference has a minimum there. Hence the first derivatives agree where both exist. Along a line of strains $F_\varepsilon=1+\varepsilon Y$ the second differences obey
+\[
+E(F_\varepsilon)+E(F_{-\varepsilon})-2E(1)\ \le\ \Tr\varrho_{F_\varepsilon}H+\Tr\varrho_{F_{-\varepsilon}}H-2\Tr\varrho H .
+\]
+So a bound of the form $C\varepsilon^2+o(\varepsilon^2)$ on the right side gives the bound $C$ on the second derivative of $E$. The right side itself need not have a second derivative.
+\item \emph{Coulomb energy.} For a unit vector $e$ and $c=e\cdot n$, $|Fe|^2=1+(2\varepsilon+\varepsilon^2)c^2$ for the longitudinal strain. The coefficient of $\varepsilon^2$ in $|Fe|^{-1}$ is $-\frac12c^2+\frac32c^4$. With $\langle c^2\rangle=\frac13$ and $\langle c^4\rangle=\frac15$ the average over directions is $\frac2{15}$, so the second derivative is $\frac4{15}U$. For the transverse strain $|Fe|^2=1+2\varepsilon cd+\varepsilon^2c^2$ with $d=e\cdot m$. The coefficient is $-\frac12c^2+\frac32c^2d^2$, and $\langle c^2d^2\rangle=\frac1{15}$ gives the second derivative $-\frac2{15}U$.
+\item \emph{Kinetic energy, case (NR).} Let $v=t'(p)$ be the speed. Under a strain with parameter $\varepsilon$ the operator $p^2$ becomes $|F^{-\mathsf T}p|^2=p^2+\varepsilon A_1+\varepsilon^2A_2+\dots$, with $A_2=3(n\cdot p)^2$ for the longitudinal and $A_2=(m\cdot p)^2$ for the transverse strain. Averaged over directions, $A_2$ is $p^2$ in the first case and $\frac13p^2$ in the second. So the second derivatives of $p^2/2m$ are on average $pv$ and $\frac13pv$.
+\item \emph{Kinetic energy, case (R).} Let $c=1$, $X=\sqrt{p^2+m^2}$ and $X_F=\sqrt{|F^{-\mathsf T}p|^2+m^2}$. In a region with walls these operators need not commute, so we argue as follows. From $(X_F-X)^2\ge0$ we get
+\[
+X(X_F-X)+(X_F-X)X\le X_F^2-X^2=|F^{-\mathsf T}p|^2-p^2 .
+\]
+Let $D$ solve $XD+DX=|F^{-\mathsf T}p|^2-p^2$. Then $Z=D-(X_F-X)$ obeys $XZ+ZX\ge0$, hence $Z=\int_0^\infty e^{-\tau X}(XZ+ZX)e^{-\tau X}\dd\tau\ge0$, that is, $X_F-X\le D$. (All products are meant as quadratic forms. The forms of $p^2$ and $|F^{-\mathsf T}p|^2$ have the same domain, which $e^{-\tau X}$ maps into, and the integral converges on states of finite kinetic energy, because $\int_0^\infty\|Xe^{-\tau X}\psi\|^2\dd\tau=\frac12\langle\psi,X\psi\rangle$.) The operator $D$ depends linearly on the difference on the right. We add the inequalities for $\varepsilon$ and $-\varepsilon$; the terms with $A_1$ cancel and $2\varepsilon^2A_2$ remains, up to terms of order $\varepsilon^4p^2$. These add at most a multiple of $\varepsilon^4pv$ to $D$ and vanish in the limit. Averaged over directions this is a multiple of $p^2$, and for the difference $p^2$ the solution is $D=p^2/(2X)=\frac12pv$. So the second differences of the mean kinetic energy, divided by $\varepsilon^2$, are in the limit and on average at most $pv$ and $\frac13pv$, as in case (NR).
+\item The first derivatives along dilations agree by (1). This is the virial theorem, and it gives $\langle\sum p_iv_i\rangle=3PV-U$. Insert this in (3) or (4) and add (2). This proves the bounds on $\mu$ and $M$.
+\item For $B_S$ take $F=\lambda1$ in (1). The second derivative of $E$ is $9B_SV-6PV$, that of $\lambda^{-1}$ is $2$, and that of $t(p/\lambda)$ is $2pv+p^2t''(p)$. In both cases $p^2t''\le2(pv-t)$: in case (NR) both sides are $pv$, and in case (R), with $s=1/\sqrt{1+p^2/(mc)^2}$, the inequality reads $s(1-s)(1+s)\le2(1-s)$. So $9B_SV-6PV\le\langle\sum(4p_iv_i-2t_i)\rangle+2U$. With (5) and $E=\langle\sum t_i\rangle+U$ the right side is $12PV-2E$, and this is \eqref{eq:stiff}. As shown behind \eqref{eq:coulomb}, it implies the bound in \eqref{eq:shear}. In case (NR), $E=K+U$ and $3PV=2K+U$ give $U/V=2u-3P$.\qedhere
+\end{enumerate}
+\end{proof}
+
+In case (ii) the theorem covers metastable solids and glasses. The bound \eqref{eq:stiff} then holds for them as well, in both cases, since step (6) of the proof does not use Theorem~\ref{thm:concave}.
+
+\medskip\noindent\textbf{Two cases of equality.} The limits for $\mu$ and $M$ are reached when the state follows the strain. In a nonrelativistic ideal gas whose particles do not collide during the strain this gives the unrelaxed values $\mu=P$ and $M=3P$ \cite{ZwanzigMountain1965}. (In equilibrium a gas has $\mu=0$ and $M=B_S$, far below these limits.) For classical point charges in a uniform background at zero temperature $P=u/3$, and the limit of $\mu$ is $-\frac2{15}u$. Chugunov has shown that this value is exact for every static Coulomb solid whose ions follow the strain, crystalline or amorphous and of any composition, and that it is an upper limit if they do not \cite{Chugunov2021}. For the body-centred lattice our lattice sum confirms it: the average modulus is $0.1195$ in units of $q^2n/r$, where $n$ is the density of the ions and $\frac43\pi r^3n=1$, in agreement with earlier simulations \cite{OgataIchimaru1990}. Theorem~\ref{thm:shear} extends this limit to quantum matter with kinetic energy, at any pressure and temperature.
+
+
+\section{Stars and planets}\label{sec:stars}
+
+A star or a planet is held together by its own gravity. Inside it, matter is in local equilibrium, and Corollary~\ref{cor:stiff} holds at each place with the local $P$ and $u$; where radiation contributes, its pressure and energy density are included (Section~\ref{sec:theory}). A piece of matter that is small compared with the star feels a nearly constant gravitational field, which does not enter its $P$ and $u$; the gravitational energy is counted separately, as $W$. In terms of the adiabatic exponent $\Gamma_1=B_S/P$ the limit reads
+\begin{equation}
+  \Gamma_1\ \le\ 2-\frac{2u}{9P}.
+  \label{eq:gamma}
+\end{equation}
+
+For a mixture of a nonrelativistic ideal gas and radiation, with the share $\beta$ of the gas in the pressure, $u=(3-\tfrac32\beta)P$ and the right side is $\tfrac43+\tfrac13\beta$. The exact exponent of a monatomic gas with radiation is $(32-24\beta-3\beta^2)/(24-21\beta)$. The two agree at $\beta=0$ and $\beta=1$, and the limit is larger between them.
+
+\begin{theorem}[breathing mode]\label{thm:star}
+Consider a spherical, nonrotating star or planet of radius $R$ in hydrostatic equilibrium in Newtonian gravity, with $P(R)=0$, whose matter obeys \eqref{eq:stiff} and $3P\ge u$ at each place, as matter in Corollary~\ref{cor:stiff} does. Let $\rho$ and $B_S$ be bounded, and positive and piecewise continuous for $r<R$. Let $\omega_0^2$ be the lowest eigenvalue of its adiabatic radial oscillations, $\Eint=\int u\dd V$, $W$ its gravitational energy, $\Etot=\Eint+W$ and $I=\int\rho r^2\dd V$. Then
+\begin{equation}
+  \omega_0^2\ \le\ \frac{2|\Etot|}{I},\qquad \Etot\le0 .
+  \label{eq:star}
+\end{equation}
+Equality holds for a sphere of uniform density made of a nonrelativistic monatomic ideal gas.
+\end{theorem}
+If the body is stable, $\omega_0^2$ is positive and $\omega_0$ is the frequency of its fundamental radial mode, the breathing mode. If $\omega_0^2<0$, it is unstable.
+\begin{proof}
+1. The radial displacement $\xi(r)$ in a mode obeys \cite{Ledoux1945,Chandrasekhar1964}
+\[
+  \Bigl(\frac{B_S}{r^2}\,(r^2\xi)'\Bigr)'-\frac4r\,P'\,\xi+\omega^2\rho\,\xi=0 .
+\]
+It vanishes at the centre. The pressure on the moving surface stays zero, so $B_S(r^2\xi)'=0$ at $r=R$. Where the material changes inside, $\xi$ and the pressure change $-B_Sr^{-2}(r^2\xi)'$ are continuous.\\
+2. Multiply by $r^2\xi$ and integrate by parts. By the conditions in 1 all boundary terms vanish, and
+\[
+  \omega^2\int_0^R\rho\,\xi^2r^2\dd r=\int_0^R\Bigl[\frac{B_S}{r^2}\bigl((r^2\xi)'\bigr)^2+4rP'\xi^2\Bigr]\dd r .
+\]
+Since $-P'\le\tfrac{4\pi}3G\rho_{\max}\,r\rho$, the right side is at least $-\tfrac{16\pi}3G\rho_{\max}\int\rho\,\xi^2r^2\dd r$. So the problem is self-adjoint, and its lowest eigenvalue $\omega_0^2$ is the minimum of the ratio of the right side to $\int\rho\,\xi^2r^2\dd r$ \cite{LedouxPekeris1941,Chandrasekhar1964}. (Should the spectrum begin without an eigenvalue, $\omega_0^2$ stands for its lower end, the infimum of this ratio, and the proof is the same.) The condition at the surface is the natural one of this minimum problem, so a trial displacement need not obey it. This matters for planets, where $B_S$ does not vanish at the surface.\\
+3. Take $\xi=r$. With $\int rP'\dd V=-3\int P\dd V$, which uses $P(R)=0$, this gives $\omega_0^2\,I\le\int(9B_S-12P)\dd V$.\\
+4. By \eqref{eq:stiff}, $9B_S-12P\le6P-2u$.\\
+5. Hydrostatic equilibrium with $P(R)=0$ gives $3\int P\dd V=-W$. So $\omega_0^2\,I\le-2W-2\Eint=-2\Etot$, and by $3P\ge u$, $\Etot=\int(u-3P)\dd V\le0$.\\
+6. Uniform density: $P=\tfrac{2\pi}3G\rho^2(R^2-r^2)$ and $B_S=\tfrac53P$ vanish at the surface, and $\xi=r$ solves the equation in 1 with $\omega^2=\tfrac{4\pi}3G\rho$. It has no node, so it is the lowest mode. For the ideal gas step 4 is an equality.
+\end{proof}
+
+The oscillation is treated as usual: Newtonian dynamics, each piece of matter keeps its entropy, and the inertia is that of the rest mass. Solid layers with a shear modulus $\mu$ add the term $\tfrac43\mu\,r^2(\xi'-\xi/r)^2$ to the bracket in step 2. It vanishes for $\xi=r$, so the limit holds for solid planets as well. The theorem needs neither the equation of state nor $\Gamma_1$, only how strongly the star is bound and how its mass is distributed. The integral $I$ is taken about the centre; it is $\tfrac32$ times the moment of inertia about an axis. The energy is counted from separated electrons and nuclei, so the energies of ionization and dissociation are part of $\Etot$. Table~\ref{tab:stars} compares the limit with the frequency of model stars. The frequencies come from finite elements on 4000 cells; with 8000 cells no entry changes by more than $10^{-6}$. In a polytrope of index $3/2$ made of an ideal gas, the standard model of fully convective stars and of white dwarfs of low mass, the mode comes within 1.6 percent of the highest frequency that the law allows. With growing central concentration, radiation or relativistic electrons it falls behind.
+
+\begin{table}[t]
+\centering
+\caption{Square of the lowest radial frequency $\omega_0$ of model stars and its limit \eqref{eq:star}, both in units of $GM/R^3$. The first four rows are made of a nonrelativistic ideal gas; $\beta$ is the share of the gas in the pressure. The white dwarfs consist of a cold ideal electron gas and ions without pressure; $x_{\mathrm c}$ is the Fermi momentum at the centre in units of $m_{\mathrm e}c$.}
+\label{tab:stars}
+\begin{tabular}{lccc}
+\toprule
+Star & $\omega_0^2$ & $2|\Etot|/I$ & $\omega_0/\omega_{\mathrm{limit}}$\\
+\midrule
+uniform density & 1.000 & 1.000 & 1.000\\
+polytrope, index 3/2 & 2.706 & 2.793 & 0.984\\
+polytrope, index 2 & 4.001 & 4.305 & 0.964\\
+polytrope, index 3 & 9.255 & 13.270 & 0.835\\
+gas and radiation, index 3, $\beta=0.9$ & 7.075 & 11.943 & 0.770\\
+gas and radiation, index 3, $\beta=0.5$ & 3.329 & 6.635 & 0.708\\
+white dwarf, $x_{\mathrm c}=0.1$ & 2.698 & 2.793 & 0.983\\
+white dwarf, $x_{\mathrm c}=1$ & 2.186 & 2.826 & 0.879\\
+white dwarf, $x_{\mathrm c}=5$ & 0.774 & 2.716 & 0.534\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Real matter}\label{sec:matter}
+
+How close does matter come to the limit? The form \eqref{eq:coulomb} gives a picture for all substances at once. We plot the adiabatic exponent $\Gamma_1$ against the ratio $|u_{\mathrm C}|/P$ of Coulomb energy density and pressure. The limit is then one straight line, and all matter without radiation must lie on it or below it (Figure~\ref{fig:gamma}). From measured or tabulated values the ratio follows by the virial theorem, $|u_{\mathrm C}|/P=|2u/P-3|$, where $u$ is counted from separated charges as everywhere in this paper.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/gamma_limit.pdf}
+\caption{The adiabatic exponent of real matter and its limit (black line). Squares: shocked liquid deuterium, from the pressure and speed of sound measured in \cite{Fratanduono2019} and a density from earlier shock data (Section~\ref{sec:shots}); bars are one standard deviation, and since both axes use the same pressure and density, the errors of one shot are correlated. Circles: first-principles simulations of hydrogen \cite{Militzer2021}, states with a statistical error of $\Gamma_1$ below $0.1$. Lines: hydrogen (solid) \cite{Chabrier2019} and hydrogen with 27.5 percent of helium by mass (dashed) \cite{ChabrierDebras2021}, at the entropy of Jupiter, from 64~GPa (solid) and 94~GPa (dashed) at the right edge of (a) to 7000~GPa at the left end. Star: centre of the standard solar model as published \cite{ModelS}.}
+\label{fig:gamma}
+\end{figure}
+
+\subsection{Shocked deuterium: a test without its equation of state}\label{sec:shots}
+
+Fratanduono and coworkers sent strong shocks through cold liquid deuterium and determined the pressure $P$ and the speed of sound $c$ behind the shock \cite{Fratanduono2019}. The pressure follows from a comparison with aluminium. The speed of sound follows from the times at which small disturbances of the pressure catch up with the shock in deuterium and in quartz; what is measured in this way is the product $\rho c$. The density $\rho$ comes from a fit to earlier shock experiments, $U_{\mathrm s}=0.906+1.253\,u_{\mathrm p}$ in km/s, between the speed $U_{\mathrm s}$ of the shock and the speed $u_{\mathrm p}$ of the matter behind it. So the values rest on the equations of state of aluminium and quartz and on shock data of deuterium, but not on a model of deuterium. In a fluid $c^2=B_S/\rho$, so the limit \eqref{eq:stiff} reads
+\begin{equation}\label{eq:sound}
+c^2\ \le\ \frac{2P}\rho-\frac29\,\frac EM ,
+\end{equation}
+with the energy per mass $E/M$. The energy follows from the conservation of mass, momentum and energy across the shock,
+\[
+\frac EM=\frac{E_0}M+\frac P2\Bigl(\frac1{\rho_0}-\frac1\rho\Bigr).
+\]
+The starting energy $E_0$ is known from spectroscopy. A deuterium molecule lies $4.556$~eV below two atoms \cite{LiuD2}, and each atom $13.602$~eV below a separated nucleus and electron. This is $15.880$~eV per atom, or $-760.7$~MJ/kg. The binding of the cold liquid adds about $-0.2$~MJ/kg, which is included but plays no role. The density behind the shock follows from $P=\rho_0U_{\mathrm s}u_{\mathrm p}$ and $\rho=\rho_0U_{\mathrm s}/(U_{\mathrm s}-u_{\mathrm p})$ with the fit. For the cold liquid we use $\rho_0=0.173$~g/cm$^3$ \cite{Mihaylov2021}. The pressures and shock speeds of the 14 shots themselves give $0.1722$ on average, with a standard error of $0.0015$.
+
+A word on the source of $c$. We have not seen the table of the printed article. We read its values, to about $0.1$~km/s, from a figure of Mihaylov and coworkers, who plot them (Figure~8 of \cite{Mihaylov2021}). The manuscript of the article in a public repository \cite{FratanduonoManuscript} gives other values of $c$, because it divides $\rho c$ by the density of each single shot, and these densities scatter between $0.63$ and $0.87$~g/cm$^3$. We take the pressures, the fit and the errors of $P$ and $c$ from the manuscript.
+
+Table~\ref{tab:shots} shows the result. All 14 shots lie below the limit. The speed of sound reaches between 75 and 87 percent of the limit for the pressure, density and energy of the shot, and 81 percent on average.
+
+The errors of the measured speed are large, and we say plainly what this test can show. It could have contradicted the limit, and it does not. It cannot show that the constants are the best possible. No single shot could tell our limit from one that is 20 percent lower in the speed of sound at the level of two standard deviations. Taken together, the 14 shots exclude at 95 percent confidence only limits that lie more than about 30 percent below ours: 27 percent if all errors are independent, and 29 percent if the systematic errors are common to all shots, which is more likely. The stiffness goes with $c^2$, so the shots reach between somewhat more than one half and about three quarters of the stiffness that the law allows. How close deuterium really comes is left open within these errors.
+
+\begin{table}[t]
+\centering
+\caption{Shocked liquid deuterium: pressure \cite{FratanduonoManuscript} and speed of sound \cite{Fratanduono2019} from experiment, the latter read from a figure of \cite{Mihaylov2021}; the density from the fit to earlier shock data; the energy from the conservation laws; and the limit \eqref{eq:sound}. The errors of $P$ and $c$ are those of the manuscript \cite{FratanduonoManuscript}, statistical and systematic ones added in quadrature. In the ratio the error of $\rho$ enters $c$ and the limit together, because $\rho c$ is what was measured.}
+\label{tab:shots}
+\begin{tabular}{cccccc}
+\toprule
+$P$ (GPa) & $\rho$ (g/cm$^3$) & $E/M$ (MJ/kg) & $c$ (km/s) & limit (km/s) & $c$/limit\\
+\midrule
+$51\pm1.4$ & $0.725\pm0.022$ & $-649$ & $12.7\pm1.3$ & $16.9\pm0.2$ & $0.75\pm0.08$\\
+$69\pm1.4$ & $0.741\pm0.023$ & $-608$ & $15.3\pm1.8$ & $17.9\pm0.2$ & $0.85\pm0.10$\\
+$85\pm2.2$ & $0.750\pm0.024$ & $-572$ & $14.5\pm1.9$ & $18.8\pm0.2$ & $0.77\pm0.10$\\
+$99\pm2.2$ & $0.757\pm0.025$ & $-540$ & $16.2\pm2.0$ & $19.5\pm0.3$ & $0.83\pm0.10$\\
+$105\pm2.2$ & $0.760\pm0.025$ & $-527$ & $16.3\pm1.8$ & $19.8\pm0.3$ & $0.82\pm0.09$\\
+$105\pm2.2$ & $0.760\pm0.025$ & $-527$ & $15.6\pm1.5$ & $19.8\pm0.3$ & $0.79\pm0.08$\\
+$113\pm2.2$ & $0.763\pm0.025$ & $-508$ & $16.0\pm1.5$ & $20.2\pm0.3$ & $0.79\pm0.07$\\
+$120\pm2.2$ & $0.765\pm0.025$ & $-493$ & $16.4\pm1.6$ & $20.6\pm0.3$ & $0.80\pm0.08$\\
+$121\pm2.2$ & $0.766\pm0.025$ & $-490$ & $16.1\pm1.4$ & $20.6\pm0.3$ & $0.78\pm0.07$\\
+$137\pm2.8$ & $0.770\pm0.026$ & $-454$ & $18.3\pm1.5$ & $21.4\pm0.3$ & $0.86\pm0.07$\\
+$140\pm2.8$ & $0.771\pm0.026$ & $-447$ & $18.8\pm2.2$ & $21.5\pm0.3$ & $0.87\pm0.10$\\
+$158\pm2.8$ & $0.776\pm0.026$ & $-406$ & $19.5\pm1.7$ & $22.3\pm0.3$ & $0.87\pm0.08$\\
+$182\pm2.8$ & $0.781\pm0.026$ & $-351$ & $18.8\pm1.5$ & $23.3\pm0.4$ & $0.81\pm0.07$\\
+$198\pm2.8$ & $0.784\pm0.027$ & $-315$ & $19.5\pm1.4$ & $24.0\pm0.4$ & $0.81\pm0.06$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Sun}\label{sec:sun}
+
+Below the outermost layers the Sun is an almost ideal gas of electrons and nuclei, so we expect it to be close to the limit. Where exactly it lies depends on small terms, and this makes it an interesting case. In the standard solar model (Model~S, \cite{ModelS}, with the OPAL equation of state \cite{OPAL1996}) the electrons are nonrelativistic, and $\Gamma_1$ is \emph{larger} than the ideal value $\frac53$ inside $0.46$ solar radii, with $1.6683$ at the centre. By \eqref{eq:coulomb} this is possible only because of the Coulomb attraction. At the centre the model has $\Gamma_1-\frac53=0.0016$ and the share $6.5\times10^{-4}$ of radiation in the pressure, so the law demands
+\[
+|u_{\mathrm C}|\ \ge\ 9\,\Bigl(\Gamma_1-\frac53\Bigr)P+u_{\mathrm{rad}}\ =\ 0.0165\,P .
+\]
+The estimate of Debye and H\"uckel for the plasma at this place is $|u_{\mathrm C}|=0.036\,P$.
+
+In the Sun itself the electrons are slightly relativistic. To first order this changes $\Gamma_1$ by the fraction $-(k_{\mathrm B}T/m_{\mathrm e}c^2)(2+2X)/(3+5X)$, where $X$ is the share of hydrogen by mass, and solar models with this correction agree better with the observed oscillations \cite{ElliottKosovichev1998,Bonanno2001}. At the centre the change is $-0.0025$, more than the excess over $\frac53$. So this excess is a feature of the model and not of the solar centre. With the correction an excess of at most $0.0003$ is left, between $0.18$ and $0.36$ solar radii.
+
+The limit \eqref{eq:coulomb} holds for relativistic electrons as well, and the only uncertain quantity in it is the Coulomb energy. With the estimate of Debye and H\"uckel, $\Gamma_1$ is between $99.77$ and $99.89$ percent of its limit everywhere inside $0.7$ solar radii, that is, in 97 percent of the mass. With the relativity of the electrons it is between $99.72$ and $99.83$ percent. The estimate leaves out the exchange of electrons and the electrons that are still bound to heavy nuclei. To see how much this can matter, we enlarged the Coulomb energy by 20 percent and added the Coulomb energy of \emph{all} electrons of the elements beyond helium as if they were bound. The exponent, again with relativistic electrons, is then still above $99.5$ percent of its limit. So, within these estimates of the Coulomb energy, the law leaves less than one percent of additional stiffness to matter with the pressure and the energy of the solar interior.
+
+For the whole star, Theorem~\ref{thm:star}, with the energy of a fully ionized plasma with nonrelativistic electrons, as in the model, and the estimate of Debye and H\"uckel, limits the frequency $\nu_0=\omega_0/2\pi$ of the breathing mode to about $384\ \mu$Hz. The lowest radial mode of Model~S, computed from its structure, has $258\ \mu$Hz. The difference comes from the central concentration of the Sun, not from its matter.
+
+\subsection{Hydrogen between the laboratory and high density}\label{sec:squeeze}
+
+Experiments reach hydrogen and deuterium at some hundred GPa. Theory is reliable at very high density, where the electrons are nearly free. The interior of giant planets lies between the two. Corollary~\ref{cor:two} closes this gap in a new way: it turns two known states of the same entropy into bounds for every state between them, without a model of the matter there.
+
+To see what the corollary can do, we take two states from the equation of state of hydrogen of Chabrier, Mazevet and Soubiran \cite{Chabrier2019}, on the isentrope that passes through $166$~K at $1$~bar, the condition measured in Jupiter's atmosphere \cite{Seiff1998}: one at $200$~GPa ($0.89$~g/cm$^3$) in the range of experiments, one at $32$~TPa ($10$~g/cm$^3$). We then ask which pressures the corollary allows between them, using also that the pressure does not fall under compression (Figure~\ref{fig:two}).
+
+The answer depends on how well the two states are known, and on how well their entropies agree, for experiments do not measure the entropy. We drew the states many times with independent Gaussian errors, kept the pairs that a concave function can join, and give the range from the $2.5$ percent quantile of the lower bounds to the $97.5$ percent quantile of the upper bounds, relative to the table. These are quantiles over the kept pairs, taken at each density separately, and not a confidence interval for the true pressure or for the whole curve. First, suppose errors of 1 percent in the pressure and the density of the first state, half a percent in the pressure of the second, half a percent of the kinetic energy $3PV-E$ in both energies, and $0.2\,k_{\mathrm B}$ per atom in the difference of the entropies, which for the second state is worth 10 percent of the temperature. Then the pressure is fixed to between $-6$ and $+20$ percent at $3$~g/cm$^3$, between $-3$ and $+16$ percent at $4$~g/cm$^3$ and between $-2$ and $+13$ percent at $5$~g/cm$^3$. With errors of 3 percent in the pressure and 2 percent in the density of the first state, 1 percent in the pressure of the second, 1 percent of the kinetic energy in both energies, and the same error of the entropy, the ranges are $-6$ to $+30$, $-4$ to $+23$ and $-3$ to $+18$ percent. With exact states they would be $-2$ to $+8$, $-1$ to $+7$ and $0$ to $+6$ percent. The uncertain entropy costs between 1 and 2 percentage points on each side of the first ranges. All these numbers belong to the tabulated states next to the given densities, for example $3.92$~g/cm$^3$ for $4$; Table~\ref{tab:ledger} in Appendix~\ref{app:rules} lists the states and the bounds. At lower density the bounds are weaker: at $2$~g/cm$^3$ even exact states leave $-8$ to $+12$ percent.
+
+One state alone bounds much less. From the state at $200$~GPa, Corollary~\ref{cor:band} fixes the pressure at $2$~g/cm$^3$ only to $\pm34$ percent, because the electrons near the nuclei carry more kinetic energy than the ideal gas, here by a factor of $1.4$. For the mixture with helium all ranges are wider, for two states at $200$~GPa and $22$~TPa $-9$ to $+16$ percent at $4$~g/cm$^3$ without errors.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/two_states.pdf}
+\caption{Two known states of hydrogen (dots) bound the pressure on the isentrope between them. The range allowed by Corollary~\ref{cor:two}, together with $P_1\le P\le P_2$, is shown relative to the table from which the two states are taken \cite{Chabrier2019}. Dark: both states exact. Lighter: the ranges with the two sets of errors given in the text, named by the errors of the two pressures. Between $4.5$ and $7$~g/cm$^3$ the table lies on the lower edge, up to $0.4$ percent outside; it is interpolated there (Section~\ref{sec:tables}).}
+\label{fig:two}
+\end{figure}
+
+\subsection{Simulations and tables}\label{sec:tables}\leavevmode
+
+\noindent\textbf{Simulations.} The first-principles database of Militzer and coworkers \cite{Militzer2021} gives $P$ and $E$ with statistical errors, from path-integral and density-functional simulations, and counts the energy from separated charges. Corollary~\ref{cor:pair} allows a test on the raw values, without derivatives. Up to $10^7$~K, above which the electrons become relativistic, the database holds 3566 states of 21 substances, from hydrogen to magnesium silicate. We inserted all 347\,233 pairs of states of the same substance in \eqref{eq:pair}. No pair breaks the inequality by more than three standard deviations, and one by more than two. For hydrogen the test is sharp: if all its energies were too high by $2.7$~eV per atom, 151 pairs would break the inequality by more than three standard deviations. Energies that are too low go unnoticed, since they make the inequality easier to fulfil. For the heavier substances it is weak, because the inner electrons make both sides large. The database also contains 36 entries that its authors have marked as discarded. The inequality rejects two of them, both for boron nitride, by 13 and 17 standard deviations. Density-functional simulations with pseudopotentials and approximate functionals need not obey the law exactly (Section~\ref{sec:scope}); within the errors they do.
+
+To place these states in Figure~\ref{fig:gamma} we also computed $\Gamma_1$ from splines through the data. Of 217 states of hydrogen between $0.0016$ and $5.3$~g/cm$^3$ and between $3\times10^4$ and $2\times10^6$~K, 3 lie above the limit by more than two standard deviations and none by more than three. These are the statistical errors of the simulations; the errors of the splines are not included.
+
+\noindent\textbf{Giant planets.} Along the isentrope of Jupiter for hydrogen with helium \cite{ChabrierDebras2021} the exponent $\Gamma_1$ is 53 percent of its limit at $100$~GPa, 75 percent at $400$~GPa, 85 percent at $1$~TPa and 93 percent at $4$~TPa, deep in the planet. For pure hydrogen \cite{Chabrier2019} the shares are 59, 81, 90 and 97 percent. So, according to these tables, the metallic interior of Jupiter has most of the stiffness that the law allows at its pressure and energy, and the molecular hydrogen above it has about half.
+
+\noindent\textbf{A check for tables.} The limit can be used to test an equation of state with one line of arithmetic. The table for hydrogen \cite{Chabrier2019} exceeds it slightly on this isentrope, by less than $0.02$ in $\Gamma_1$ between about $5.5$ and $8.4$~g/cm$^3$. The authors state that between $5$ and $10$~g/cm$^3$ the table is interpolated between two models. In the table for helium the printed derivatives of the pressure differ by more than 2 percent from the derivatives of the printed pressure between about $0.2$ and $90$~g/cm$^3$; at $10^{4.5}$~K and $10$~g/cm$^3$ the slope $(\partial\ln P/\partial\ln\rho)_T$ is $2.34$ as printed and $1.88$ from the pressure. An exponent formed from the printed columns breaks the limit in part of this range. One formed from the pressure and the entropy does not, apart from single entries. The authors warn of such flaws of their interpolation. We therefore took all derivatives from differences of the tabulated pressure, density and entropy.
+
+
+\section{Scope and open questions}\label{sec:scope}
+
+\noindent\textbf{What the law needs.} Three properties enter: for every state the kinetic energy, times $V^{1/3}$, is a concave function of $V^{-1/3}$ under dilation, the interaction scales exactly like $V^{-1/3}$, and the box and all its contents are dilated together. The law therefore does not apply to
+\begin{enumerate}[label=(\roman*),nosep]
+\item matter in which nuclear forces matter, such as the cores of neutron stars;
+\item relativistic corrections beyond the kinetic energy $\sqrt{p^2c^2+m^2c^4}-mc^2$, such as the spin-orbit, spin-spin and contact terms, which scale like $V^{-1}$; for free electrons in stars they are negligible, for the inner electrons of heavy atoms they are not;
+\item matter in a fixed external field, for example a magnet of constant field strength;
+\item models with screened forces or with pseudopotentials, whose length scales do not change with the volume. Such a model may violate the limit without any numerical error.
+\end{enumerate}
+
+\noindent\textbf{How tight it is.} The distance to the limit measures how much the electrons rearrange beyond a pure dilation. It is small where they are nearly free. For ordinary solids at low pressure most of the energy sits in the inner electrons, which hardly take part in a compression, and the limit is far from the measured stiffness: for diamond at zero pressure it is about 6500~GPa, against 442~GPa measured \cite{McSkimin1972}.
+
+\medskip
+\noindent\textbf{Open Question 1.} Is there a limit of this kind in which the inner electrons drop out, so that it becomes sharp for the hardest solids?
+
+\noindent\textbf{Open Question 2.} Which matter comes closest to the limit at a given ratio $u/P$ below $3/2$, where Coulomb attraction acts?
+
+\noindent\textbf{Open Question 3.} Is there a counterpart for matter bound by the strong force, where the trace anomaly replaces the kinetic energy?
+
+\appendix
+
+\section{Details of the comparisons with real matter}\label{app:rules}
+
+This appendix lists the choices behind the numbers of Section~\ref{sec:matter}. The theorems do not depend on them.
+
+\medskip\noindent\textbf{Shocked deuterium.} All 14 shots are used. The speeds of sound were read from the vector drawing of Figure~8 of \cite{Mihaylov2021}, with its axes as the scale, and rounded to $0.1$~km/s. As a check we divided $\rho c$ of each shot in the manuscript \cite{FratanduonoManuscript} by the density from the fit. This gives the values read from the figure, with differences of at most about 2 percent. The errors of $c$ in the manuscript are for no shot smaller than the bars in the figure. The constants of the fit have the errors $0.021$~km/s and $0.012$, which we take as independent; further errors are $\pm0.001$~g/cm$^3$ for $\rho_0$ and $\pm0.3$~MJ/kg for $E_0$. All errors are carried to first order, and an error of the density changes $c$ by the inverse factor. The initial pressure is neglected. For the joint statement we ask whether all true ratios $c/\text{limit}$ could be at most $f$. The statistic is the sum of $\max(0,(r_i-f)/\sigma_i)^2$ over the measured ratios $r_i$ with errors $\sigma_i$, and its distribution was drawn for true ratios equal to $f$, the least favourable case. With independent errors the value $f=0.73$ is excluded at 95 percent. For systematic errors common to all shots we used one random number for all shots for each of the systematic errors of $P$ and $c$, the two constants of the fit, $\rho_0$ and $E_0$, and the same $\sigma_i$. Then $f=0.71$ is excluded.
+
+\medskip\noindent\textbf{The Sun.} We use the public file of Model~S (\texttt{fgong.l5bi.d.15c}, dated January 26, 1996) with its 2482 points. The Coulomb energy after Debye and H\"uckel assumes full ionization and electrons that are not degenerate, and counts the elements beyond helium with the ratio $Z^2/A=4$ of oxygen. For the enlarged Coulomb energy the binding energy of all electrons of these elements is taken as $3.1$~eV per atomic mass unit of solar matter; by the virial theorem their Coulomb energy is twice as large. For the relativity of the electrons we use $\delta\Gamma_1=-\frac53\,(k_{\mathrm B}T/m_{\mathrm e}c^2)\,n_{\mathrm e}/n$ with the number densities $n_{\mathrm e}$ of the electrons and $n$ of all particles. Without the elements beyond helium this is the formula in the text. It neglects the degeneracy of the electrons; with it the change at the centre is $-0.0026$ instead of $-0.0025$.
+
+\medskip\noindent\textbf{Tables.} We use the public files of \cite{Chabrier2019,ChabrierDebras2021} in the versions of February 2019 and June 2021. They count the energy of hydrogen from the molecule H$_2$ in its ground state. We subtract $15.837$~eV per hydrogen atom and $79.005$~eV per helium atom to count from separated charges. At high temperature and low density, where the gas is ionized, the hydrogen table is off by $0.3$~eV per atom from this value. This is $2$ percent of the energy and moves the limit of $\Gamma_1$ by less than $0.01$ above $3$~g/cm$^3$. The isentrope starts at $166.1$~K and $1$~bar. At each tabulated pressure we take the lowest temperature on the continued branch at which the entropy has the starting value, with linear interpolation of the logarithms in $\log T$. $\Gamma_1$ is the slope of $\log P$ against $\log\rho$ along the isentrope over three points of $0.05$ in $\log_{10}P$ on each side. Along the isentropes the tabulated energy agrees with the integral of $P/\rho$ over $\ln\rho$, counted from $100$~GPa, to $0.2$ percent of the kinetic energy up to $7$~TPa. Up to the second known states of Table~\ref{tab:ledger} the difference grows to $0.3$ percent for hydrogen and to $0.7$ percent with helium. Pressures are those of the nearest entry, for example $398$~GPa for $400$~GPa. For the bounds from one state, $k_1$ is the kinetic energy of the electrons at zero temperature. For two states with errors we drew 40\,000 pairs. The errors of $P$, $\rho$ and $E$ are independent. A difference $\Delta S$ of the entropies per mass is counted for the second state, where it matters more: at fixed density it changes the energy per mass by $T\Delta S$ and the pressure by $\gamma\rho T\Delta S$, with the Gr\"uneisen parameter $\gamma=0.63$ from two neighbouring isentropes of the table. A concave function joins two states if the slope of the chord lies strictly between the two slopes $G_1'>G_2'$, or if all three are equal. Pairs that no concave function joins were dropped, 2 percent with the smaller and 15 percent with the larger errors. In Figure~\ref{fig:two} the ends of the lighter ranges are $1.96$ times the error of the pressure at the density of the known state.
+
+\begin{table}[t]
+\centering
+\caption{States and bounds of Section~\ref{sec:squeeze}. Upper part: the known states, on the isentropes of hydrogen \cite{Chabrier2019} and of hydrogen with 27.5 percent of helium \cite{ChabrierDebras2021} through $166.1$~K at $1$~bar; the entropy of hydrogen is $6.88\,k_{\mathrm B}$ per atom. Energies are counted from separated charges, and $1$~MJ/kg is $1$~GPa\,cm$^3$/g. Lower part: the least and the greatest allowed pressure at the tabulated states next to $2$, $3$, $4$ and $5$~g/cm$^3$, as difference from the pressure of the table in percent; from the first state alone (Corollary~\ref{cor:band}, with $P\ge P_1$), and from both states without errors, with the smaller and with the larger errors.}
+\label{tab:ledger}
+\begin{tabular}{lcccc}
+\toprule
+known state & $P$ (GPa) & $\rho$ (g/cm$^3$) & $T$ (K) & $E/M$ (MJ/kg)\\
+\midrule
+hydrogen, first & 199.53 & 0.8936 & 5810 & $-1305.2$\\
+hydrogen, second & 31622.8 & 10.0366 & 29254 & $1582.6$\\
+with helium, first & 199.53 & 1.0213 & 6136 & $-1446.9$\\
+with helium, second & 22387.2 & 9.7587 & 31247 & $610.2$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & $\rho$ & table & one state & two, exact & two, smaller & two, larger\\
+ & (g/cm$^3$) & (GPa) & & & errors & errors\\
+\midrule
+hydrogen & 2.018 & 1259 & $-34.5$, $+33.4$ & $-8.1$, $+11.6$ & $-12$, $+32$ & $-12$, $+38$\\
+hydrogen & 2.959 & 2818 & $-25.7$, $+36.0$ & $-2.5$, $+8.2$ & $-6$, $+20$ & $-6$, $+30$\\
+hydrogen & 3.921 & 5012 & $-21.9$, $+36.0$ & $-0.5$, $+6.8$ & $-3$, $+16$ & $-4$, $+23$\\
+hydrogen & 4.935 & 7943 & $-19.9$, $+35.5$ & $+0.3$, $+5.9$ & $-2$, $+13$ & $-3$, $+18$\\
+with helium & 4.005 & 3981 & $-42.1$, $+55.0$ & $-8.8$, $+16.0$ & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip\noindent\textbf{Simulations.} We use the release of October 2025 of the database \cite{Militzer2021}, for oxygen and silicon the newer of two files. Entries that its authors have marked as discarded are left out, except where the text speaks of them. For the pairs, the error of the left side of \eqref{eq:pair} follows to first order from the printed statistical errors of $P$ and $E$ of the two states, taken as independent. Two separately written programs agree on all counts. In Figure~\ref{fig:gamma} $\Gamma_1$ of hydrogen comes from interpolating cubic splines of $\ln P$ and $E/T$ in $\ln\rho$ and $\ln T$. These need rectangular blocks. For hydrogen we took five overlapping blocks, given by the least temperature and the greatest density: $15\,000$~K and $0.6$~g/cm$^3$, $31\,000$~K and $1.0$, $62\,000$~K and $2.1$, $95\,000$~K and $3.8$, $240\,000$~K and $8.0$. A block keeps the temperatures that occur at more than 80 percent of its densities, and then the densities at which all of these occur; the isotherms $181\,825$~K and $181\,850$~K count as one. States on the edge of a block are not counted, and a state in several blocks counts once, in the coldest. The errors come from 300 draws of $P$ and $E$ with their printed statistical errors. Errors of the splines are not included.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+
+\begin{thebibliography}{99}
+\bibitem{Fock1930} V. Fock, Bemerkung zum Virialsatz, \emph{Z. Phys.} \textbf{63}, 855 (1930). \href{https://doi.org/10.1007/BF01339281}{doi:10.1007/BF01339281}
+\bibitem{Slater1933} J. C. Slater, The virial and molecular structure, \emph{J. Chem. Phys.} \textbf{1}, 687 (1933). \href{https://doi.org/10.1063/1.1749227}{doi:10.1063/1.1749227}
+\bibitem{Loewdin1959} P.-O. L\"owdin, Scaling problem, virial theorem, and connected relations in quantum mechanics, \emph{J. Mol. Spectrosc.} \textbf{3}, 46 (1959). \href{https://doi.org/10.1016/0022-2852(59)90006-2}{doi:10.1016/0022-2852(59)90006-2}
+\bibitem{Trachenko2020} K. Trachenko, B. Monserrat, C. J. Pickard, V. V. Brazhkin, Speed of sound from fundamental physical constants, \emph{Sci. Adv.} \textbf{6}, eabc8662 (2020). \href{https://doi.org/10.1126/sciadv.abc8662}{doi:10.1126/sciadv.abc8662}
+\bibitem{Thirring1975} W. Thirring, Convexity properties of Coulomb systems, \emph{Acta Phys. Austriaca Suppl.} \textbf{XIV}, 631 (1975). \href{https://doi.org/10.1007/978-3-7091-8424-0_15}{Springer link}
+\bibitem{NarnhoferThirring1975} H. Narnhofer, W. Thirring, Convexity properties for Coulomb systems, \emph{Acta Phys. Austriaca} \textbf{41}, 281 (1975).
+\bibitem{LiebNarnhofer1975} E. H. Lieb, H. Narnhofer, The thermodynamic limit for jellium, \emph{J. Stat. Phys.} \textbf{12}, 291 (1975). \href{https://doi.org/10.1007/BF01012066}{doi:10.1007/BF01012066}
+\bibitem{LewinLiebSeiringer2018} M. Lewin, E. H. Lieb, R. Seiringer, Statistical mechanics of the uniform electron gas, \emph{J. \'Ec. polytech. Math.} \textbf{5}, 79 (2018). \href{https://doi.org/10.5802/jep.64}{doi:10.5802/jep.64}
+\bibitem{Csirik2026} M. A. Csirik, Equality of the jellium and the uniform electron gas energies, \href{https://arxiv.org/abs/2610.20910}{arXiv:2610.20910} (2026).
+\bibitem{Johnson1999} J. D. Johnson, Bound and estimate for the maximum compression of single shocks, \emph{Phys. Rev. E} \textbf{59}, 3727 (1999). \href{https://doi.org/10.1103/PhysRevE.59.3727}{doi:10.1103/PhysRevE.59.3727}
+\bibitem{Ledoux1945} P. Ledoux, On the radial pulsation of gaseous stars, \emph{Astrophys. J.} \textbf{102}, 143 (1945). \href{https://doi.org/10.1086/144747}{doi:10.1086/144747}
+\bibitem{Chandrasekhar1964} S. Chandrasekhar, The dynamical instability of gaseous masses approaching the Schwarzschild limit in general relativity, \emph{Astrophys. J.} \textbf{140}, 417 (1964). \href{https://doi.org/10.1086/147938}{doi:10.1086/147938}
+\bibitem{LebowitzLieb1969} J. L. Lebowitz, E. H. Lieb, Existence of thermodynamics for real matter with Coulomb forces, \emph{Phys. Rev. Lett.} \textbf{22}, 631 (1969). \href{https://doi.org/10.1103/PhysRevLett.22.631}{doi:10.1103/PhysRevLett.22.631}
+\bibitem{LiebLebowitz1972} E. H. Lieb, J. L. Lebowitz, The constitution of matter: Existence of thermodynamics for systems composed of electrons and nuclei, \emph{Adv. Math.} \textbf{9}, 316 (1972). \href{https://doi.org/10.1016/0001-8708(72)90023-0}{doi:10.1016/0001-8708(72)90023-0}
+\bibitem{ZwanzigMountain1965} R. Zwanzig, R. D. Mountain, High-frequency elastic moduli of simple fluids, \emph{J. Chem. Phys.} \textbf{43}, 4464 (1965). \href{https://doi.org/10.1063/1.1696718}{doi:10.1063/1.1696718}
+\bibitem{OgataIchimaru1990} S. Ogata, S. Ichimaru, First-principles calculations of shear moduli for Monte Carlo-simulated Coulomb solids, \emph{Phys. Rev. A} \textbf{42}, 4867 (1990). \href{https://doi.org/10.1103/PhysRevA.42.4867}{doi:10.1103/PhysRevA.42.4867}
+\bibitem{LedouxPekeris1941} P. Ledoux, C. L. Pekeris, Radial pulsations of stars, \emph{Astrophys. J.} \textbf{94}, 124 (1941). \href{https://doi.org/10.1086/144317}{doi:10.1086/144317}
+\bibitem{Chugunov2021} A. I. Chugunov, Neutron star crust in Voigt approximation: general symmetry of the stress--strain tensor and an universal estimate for the effective shear modulus, \emph{Mon. Not. R. Astron. Soc. Lett.} \textbf{500}, L17 (2021). \href{https://doi.org/10.1093/mnrasl/slaa173}{doi:10.1093/mnrasl/slaa173}
+
+\bibitem{Fratanduono2019} D. E. Fratanduono, M. Millot, A. Fernandez Pa\~nella, P. A. Sterne, G. W. Collins et al., Measurement of the sound speed in dense fluid deuterium along the cryogenic liquid Hugoniot, \emph{Phys. Plasmas} \textbf{26}, 012710 (2019). \href{https://doi.org/10.1063/1.5053994}{doi:10.1063/1.5053994}
+\bibitem{FratanduonoManuscript} D. E. Fratanduono, M. Millot, A. Fernandez Pa\~nella, P. A. Sterne, G. W. Collins et al., Measurement of the sound speed in dense fluid deuterium along the cryogenic liquid Hugoniot, manuscript LLNL-JRNL-752490 (2018). \href{https://www.osti.gov/biblio/1545338}{OSTI 1545338}
+\bibitem{Mihaylov2021} D. I. Mihaylov, V. V. Karasiev, S. X. Hu, J. R. Rygg, V. N. Goncharov, G. W. Collins, Improved first-principles equation-of-state table of deuterium for high-energy-density applications, \emph{Phys. Rev. B} \textbf{104}, 144104 (2021). \href{https://doi.org/10.1103/PhysRevB.104.144104}{doi:10.1103/PhysRevB.104.144104}
+\bibitem{LiuD2} J. Liu, D. Sprecher, C. Jungen, W. Ubachs, F. Merkt, Determination of the ionization and dissociation energies of the deuterium molecule (D$_2$), \emph{J. Chem. Phys.} \textbf{132}, 154301 (2010). \href{https://doi.org/10.1063/1.3374426}{doi:10.1063/1.3374426}
+\bibitem{ModelS} J. Christensen-Dalsgaard, W. D\"appen, S. V. Ajukov et al., The current state of solar modeling, \emph{Science} \textbf{272}, 1286 (1996). \href{https://doi.org/10.1126/science.272.5266.1286}{doi:10.1126/science.272.5266.1286}
+\bibitem{OPAL1996} F. J. Rogers, F. J. Swenson, C. A. Iglesias, OPAL equation-of-state tables for astrophysical applications, \emph{Astrophys. J.} \textbf{456}, 902 (1996). \href{https://doi.org/10.1086/176705}{doi:10.1086/176705}
+\bibitem{ElliottKosovichev1998} J. R. Elliott, A. G. Kosovichev, The adiabatic exponent in the solar core, \emph{Astrophys. J.} \textbf{500}, L199 (1998). \href{https://doi.org/10.1086/311417}{doi:10.1086/311417}
+\bibitem{Bonanno2001} A. Bonanno, A. L. Murabito, L. Patern\`o, Relativistic effects in the solar EOS, \emph{Astron. Astrophys.} \textbf{375}, 1062 (2001). \href{https://doi.org/10.1051/0004-6361:20010946}{doi:10.1051/0004-6361:20010946}
+\bibitem{Chabrier2019} G. Chabrier, S. Mazevet, F. Soubiran, A new equation of state for dense hydrogen--helium mixtures, \emph{Astrophys. J.} \textbf{872}, 51 (2019). \href{https://doi.org/10.3847/1538-4357/aaf99f}{doi:10.3847/1538-4357/aaf99f}
+\bibitem{ChabrierDebras2021} G. Chabrier, F. Debras, A new equation of state for dense hydrogen--helium mixtures. II. Taking into account hydrogen--helium interactions, \emph{Astrophys. J.} \textbf{917}, 4 (2021). \href{https://doi.org/10.3847/1538-4357/abfc48}{doi:10.3847/1538-4357/abfc48}
+\bibitem{Seiff1998} A. Seiff, D. B. Kirk, T. C. D. Knight, R. E. Young, J. D. Mihalov et al., Thermal structure of Jupiter's atmosphere near the edge of a 5-$\mu$m hot spot in the north equatorial belt, \emph{J. Geophys. Res. Planets} \textbf{103}, 22857 (1998). \href{https://doi.org/10.1029/98JE01766}{doi:10.1029/98JE01766}
+\bibitem{McSkimin1972} H. J. McSkimin, P. Andreatch, Elastic moduli of diamond as a function of pressure and temperature, \emph{J. Appl. Phys.} \textbf{43}, 2944 (1972). \href{https://doi.org/10.1063/1.1661636}{doi:10.1063/1.1661636}
+\bibitem{Militzer2021} B. Militzer, F. Gonz\'alez-Cataldo, S. Zhang, K. P. Driver, F. Soubiran, First-principles equation of state database for warm dense matter computation, \emph{Phys. Rev. E} \textbf{103}, 013203 (2021). \href{https://doi.org/10.1103/PhysRevE.103.013203}{doi:10.1103/PhysRevE.103.013203}
+
+\end{thebibliography}
+
+\end{document}
