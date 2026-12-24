@@ -127,10 +127,19 @@ private lemma ws_ip : ip wsWave wsWave = 1 := by
   simp only [h]
   rw [Fintype.sum_unique, integral_complex_ofReal, integral_const_mul, wsC_sq, Complex.ofReal_one]
 
+/-- The bump, followed by zero functions. -/
+private def wsList (k : ℕ) : Wave 1 1 := if k = 0 then wsWave else 0
+
+private lemma wsList_test (k : ℕ) : IsTest wsΩ (wsList k) := by
+  unfold wsList
+  split_ifs
+  · exact wsWave_test
+  · exact fun s ↦ ⟨contDiff_const, HasCompactSupport.zero, by simp [tsupport]⟩
+
 /-- The pure state of the bump. -/
 private def wsState : MixedState 1 wsSys.d where
   weight := fun k ↦ if k = 0 then 1 else 0
-  wave := fun _ ↦ wsWave
+  wave := wsList
 
 private lemma wsState_isState : IsState wsSys wsΩ wsState where
   weight_nonneg := fun k ↦ by
@@ -138,18 +147,21 @@ private lemma wsState_isState : IsState wsSys wsΩ wsState where
     dsimp only
     split_ifs <;> norm_num
   weight_sum := hasSum_ite_eq 0 1
-  isL2 := fun _ ↦ ws_test_isL2 wsWave_test
+  isL2 := fun k ↦ ws_test_isL2 (wsList_test k)
   orthonormal := fun k l hk hl ↦ by
     have h : ∀ n, wsState.weight n ≠ 0 → n = 0 := fun n hn ↦ by
       by_contra hc
       exact hn (ite_eq_right hc)
-    rw [ite_eq_left ((h k hk).trans (h l hl).symm)]
+    rw [ite_eq_left ((h k hk).trans (h l hl).symm), h k hk, h l hl]
     exact ws_ip
-  support := fun _ _ ↦ ae_of_all _ fun x hx ↦ by
+  support := fun k s ↦ ae_of_all _ fun x hx ↦ by
     by_contra hc
-    exact hx (ws_ball_box (wsFun_support hc))
+    exact hx ((wsList_test k s).2.2 (subset_tsupport _ hc))
   spin := fun _ s ⟨i, hi⟩ ↦ absurd (s i).isLt (not_lt.2 hi)
   exchange := fun _ i j hij ↦ absurd (Subsingleton.elim i j) hij
+  zero := fun k hk ↦ by
+    have h : k ≠ 0 := by rintro rfl; simp [wsState] at hk
+    exact if_neg h
 
 /-! ### The kinetic energy is positive -/
 
@@ -202,12 +214,16 @@ private lemma wsK_pos : 0 < wsK := by
   exact div_pos (mul_pos (pow_pos wsSys.hbar_pos 2) h2) (mul_pos two_pos (wsSys.mass_pos _))
 
 private lemma ws_kinetic : IsKineticEnergy .nonrelativistic wsSys wsΩ wsState 0 wsK := by
-  refine ⟨fun _ α ↦ partialD 0 α wsWave, fun _ ↦ ws_test_gradient wsWave_test 0, ?_⟩
-  have h : (fun k ↦ wsState.weight k * (wsSys.hbar ^ 2 * (∑ α, normSq (partialD 0 α wsWave)) / (2 * wsSys.m 0))) =
+  refine ⟨fun k α ↦ partialD 0 α (wsList k), fun k ↦ ws_test_gradient (wsList_test k) 0, ?_⟩
+  have h : (fun k ↦ wsState.weight k * (wsSys.hbar ^ 2 * (∑ α, normSq (partialD 0 α (wsList k))) / (2 * wsSys.m 0))) =
       fun k ↦ if k = 0 then wsK else 0 := by
     funext k
-    change (if k = 0 then (1 : ℝ) else 0) * wsK = _
-    split_ifs <;> simp
+    by_cases hk : k = 0
+    · subst hk
+      change (1 : ℝ) * wsK = _
+      simp
+    · change (if k = 0 then (1 : ℝ) else 0) * _ = _
+      simp [hk]
   exact h ▸ hasSum_ite_eq 0 wsK
 
 /-! ### The energy of one particle that follows the strain -/

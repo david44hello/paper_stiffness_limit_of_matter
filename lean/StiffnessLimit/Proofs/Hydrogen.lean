@@ -754,6 +754,9 @@ private lemma pure_isState (sys : Matter 2) (hkind : sys.kind 0 ≠ sys.kind 1) 
   exchange k i j hij hkk := by
     exfalso
     fin_cases i <;> fin_cases j <;> simp_all
+  zero k hk := by
+    have hk' : k ≠ 0 := by rintro rfl; simp [pureState] at hk
+    simp [pureState, hk']
 
 /-- The mean of the inverse distance is positive. -/
 private lemma pair_pos (s₀ : Fin 2 → Fin d) : 0 < ∑ s, ∫ x : Config 2, ‖(wv s₀ (fun _ ↦ orb) : Wave 2 d) s x‖ ^ 2 / ‖x 0 - x 1‖ := by

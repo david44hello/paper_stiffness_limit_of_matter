@@ -452,19 +452,43 @@ private theorem flat_state (sys : Matter N) (Ω : Set E3) {M : ℕ} (hM : 0 < M)
     (h2 : ∀ k l, k < M → l < M → ip (ψ k) (ψ l) = if k = l then 1 else 0)
     (h4 : ∀ k s, (∃ i, sys.spinStates (sys.kind i) ≤ (s i : ℕ)) → ∀ x, ψ k s x = 0)
     (h5 : ∀ k i j, i ≠ j → sys.kind i = sys.kind j → ∀ s x,
-      ψ k (s ∘ Equiv.swap i j) (x ∘ Equiv.swap i j) = (if sys.fermion (sys.kind i) then -1 else 1) * ψ k s x) :
+      ψ k (s ∘ Equiv.swap i j) (x ∘ Equiv.swap i j) = (if sys.fermion (sys.kind i) then -1 else 1) * ψ k s x)
+    (h6 : ∀ k, ¬k < M → ψ k = 0) :
     IsState sys Ω ⟨flat M, ψ⟩ := by
   have hlt : ∀ k, flat M k ≠ 0 → k < M := fun k hk ↦ by
     by_contra h
     exact hk (by simp [flat, h])
   refine ⟨fun k ↦ ?_, flat_one hM, fun k ↦ fe_isL2 (h1 k), fun k l hk hl ↦ h2 k l (hlt k hk) (hlt l hl), fun k s ↦ ?_,
-    fun k s hs ↦ Eventually.of_forall (h4 k s hs), fun k i j hij hk s ↦ Eventually.of_forall (h5 k i j hij hk s)⟩
+    fun k s hs ↦ Eventually.of_forall (h4 k s hs), fun k i j hij hk s ↦ Eventually.of_forall (h5 k i j hij hk s), fun k hk ↦ h6 k fun h ↦ ?_⟩
   · change 0 ≤ flat M k
     unfold flat
     split_ifs <;> positivity
   · refine Eventually.of_forall fun x hx ↦ ?_
     by_contra hne
     exact hx ((h1 k s).2.2 (subset_tsupport _ hne))
+  · have h7 : (M : ℝ)⁻¹ = 0 := by simpa [flat, h] using hk
+    exact inv_ne_zero (Nat.cast_ne_zero.2 hM.ne') h7
+
+/-- The first `M` functions, followed by zero functions. -/
+private theorem exists_waves_zero (sys : Matter N) (hN : 0 < N) (Ω : Set E3) (hΩ : IsOpen Ω) (hne : Ω.Nonempty) (M : ℕ) :
+    ∃ ψ : ℕ → Wave N sys.d, (∀ k, IsTest Ω (ψ k)) ∧
+      (∀ k l, k < M → l < M → ip (ψ k) (ψ l) = if k = l then 1 else 0) ∧
+      (∀ k s, (∃ i, sys.spinStates (sys.kind i) ≤ (s i : ℕ)) → ∀ x, ψ k s x = 0) ∧
+      (∀ k i j, i ≠ j → sys.kind i = sys.kind j → ∀ s x,
+        ψ k (s ∘ Equiv.swap i j) (x ∘ Equiv.swap i j) = (if sys.fermion (sys.kind i) then -1 else 1) * ψ k s x) ∧
+      ∀ k, ¬k < M → ψ k = 0 := by
+  obtain ⟨ψ, h1, h2, h4, h5⟩ := exists_waves sys hN Ω hΩ hne M
+  refine ⟨fun k ↦ if k < M then ψ k else 0, fun k ↦ ?_, fun k l hk hl ↦ ?_, fun k s hs x ↦ ?_, fun k i j hij hk s x ↦ ?_, fun k hk ↦ if_neg hk⟩
+  · by_cases hk : k < M
+    · simpa only [if_pos hk] using h1 k
+    · simpa only [if_neg hk] using fe_isTest_zero Ω
+  · simpa only [if_pos hk, if_pos hl] using h2 k l hk hl
+  · by_cases hk : k < M
+    · simpa only [if_pos hk] using h4 k s hs x
+    · simp only [if_neg hk]; rfl
+  · by_cases hM : k < M
+    · simpa only [if_pos hM] using h5 k i j hij hk s x
+    · simp only [if_neg hM]; exact (mul_zero _).symm
 
 /-- The kinetic energy of the state, in both cases. -/
 private theorem flat_kinetic (κ : Kinetic) (sys : Matter N) (Ω : Set E3) (hΩ : IsOpen Ω) (hbd : Bornology.IsBounded Ω) (M : ℕ)
@@ -487,8 +511,8 @@ theorem energies_nonempty (κ : Kinetic) (sys : Matter N) (hN : 0 < N) (Ω : Set
   have hM0 : 0 < M := by
     have h := (Real.exp_pos (S / sys.kB)).trans_le hM
     exact_mod_cast h
-  obtain ⟨ψ, h1, h2, h4, h5⟩ := exists_waves sys hN Ω hΩ hne M
-  have hst := flat_state sys Ω hM0 ψ h1 h2 h4 h5
+  obtain ⟨ψ, h1, h2, h4, h5, h6⟩ := exists_waves_zero sys hN Ω hΩ hne M
+  have hst := flat_state sys Ω hM0 ψ h1 h2 h4 h5 h6
   choose K hK using flat_kinetic κ sys Ω hΩ hbd M ψ h1
   choose K' hK' using flat_kinetic .nonrelativistic sys Ω hΩ hbd M ψ h1
   obtain ⟨U, hU⟩ := prove_nonrelativistic_coulomb_finite sys Ω _ hst K' hK'

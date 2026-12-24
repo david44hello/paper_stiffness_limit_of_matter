@@ -121,7 +121,8 @@ def IsGradient (D : Set E3) (i : Fin N) (ψ : Wave N d) (g : Fin 3 → Wave N d)
     (∀ s, Tendsto (fun n ↦ eLpNorm (φ n s - ψ s) 2 volume) atTop (𝓝 0)) ∧
     ∀ α s, Tendsto (fun n ↦ eLpNorm (partialD i α (φ n) s - g α s) 2 volume) atTop (𝓝 0)
 
-/-- A mixed state (density matrix) `ϱ = ∑ₖ wₖ |ψₖ⟩⟨ψₖ|`, written by its eigenvalues `wₖ` and eigenfunctions `ψₖ`. -/
+/-- A mixed state (density matrix) `ϱ = ∑ₖ wₖ |ψₖ⟩⟨ψₖ|`, written by a list of its eigenvalues `wₖ` and eigenfunctions `ψₖ`. One density matrix can have
+several lists. All definitions and theorems here are about lists, and every density matrix has one. -/
 structure MixedState (N d : ℕ) where
   /-- The eigenvalues. -/
   weight : ℕ → ℝ
@@ -130,7 +131,8 @@ structure MixedState (N d : ℕ) where
 
 /-- `ϱ` is a density matrix of the given particles in the region `D`: the eigenvalues are nonnegative with sum one, the eigenfunctions of the nonzero
 eigenvalues are orthonormal, and all functions vanish outside the region, use only the spin states that exist, and have the symmetry of the particles.
-The functions that belong to the eigenvalue zero play no part in the state; they may be zero. So a state of finite rank is included. -/
+Where the eigenvalue is zero, the function is zero, too. So a state of finite rank is included, and a function that does not belong to the state has no
+influence on its energies. -/
 structure IsState (sys : Matter N) (D : Set E3) (ϱ : MixedState N sys.d) : Prop where
   weight_nonneg : ∀ k, 0 ≤ ϱ.weight k
   weight_sum : HasSum ϱ.weight 1
@@ -140,6 +142,7 @@ structure IsState (sys : Matter N) (D : Set E3) (ϱ : MixedState N sys.d) : Prop
   spin : ∀ k s, (∃ i, sys.spinStates (sys.kind i) ≤ (s i : ℕ)) → ∀ᵐ x, ϱ.wave k s x = 0
   exchange : ∀ k i j, i ≠ j → sys.kind i = sys.kind j → ∀ s, ∀ᵐ x : Config N,
     ϱ.wave k (s ∘ Equiv.swap i j) (x ∘ Equiv.swap i j) = (if sys.fermion (sys.kind i) then -1 else 1) * ϱ.wave k s x
+  zero : ∀ k, ϱ.weight k = 0 → ϱ.wave k = 0
 
 /-- The entropy `S(ϱ) = - k_B Tr ϱ ln ϱ`; it may be infinite. -/
 def entropy (sys : Matter N) (ϱ : MixedState N sys.d) : ℝ≥0∞ :=
@@ -273,7 +276,7 @@ def idealEnergy (sys : Matter N) (Ω : Set E3) (S V : ℝ) : ℝ :=
 /-! ## Strained matter -/
 
 /-- The admitted states `𝒞_F` of the strained piece `F Ω`, for each strain `F` near `1`: they have entropy at least `S`, and the image `ϱ_F` of each
-state `ϱ` in `𝒞_1` belongs to `𝒞_F`. -/
+state `ϱ` in `𝒞_1` belongs to `𝒞_F`. A class of density matrices is the case that contains, with one list of a density matrix, all its lists. -/
 structure IsStrainClass (sys : Matter N) (Ω : Set E3) (S : ℝ) (𝒞 : (E3 →L[ℝ] E3) → Set (MixedState N sys.d)) : Prop where
   isState : ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), ∀ ϱ ∈ 𝒞 F, IsState sys (F '' Ω) ϱ
   entropy_ge : ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), ∀ ϱ ∈ 𝒞 F, ENNReal.ofReal S ≤ entropy sys ϱ
@@ -400,8 +403,9 @@ def stiffnessForm (ξ : ℝ → ℝ) : ℝ :=
 /-- `∫ ρ ξ² r² dr`. -/
 def massForm (ξ : ℝ → ℝ) : ℝ := ∫ r in (0 : ℝ)..st.R, st.ρ r * ξ r ^ 2 * r ^ 2
 
-/-- `ω₀²`, the lower end of the spectrum of the adiabatic radial oscillations: the infimum of the Rayleigh quotient over all displacements.
-If the spectrum begins with an eigenvalue, this is the lowest one, by the principle of Ledoux and Pekeris (1941) and Chandrasekhar (1964), which is cited and not proved here. -/
+/-- `ω₀²`, the infimum of the Rayleigh quotient of the adiabatic radial oscillations over all displacements. That this is the lower end of their
+spectrum, and the lowest eigenvalue if the spectrum begins with one, is the principle of Ledoux and Pekeris (1941) and Chandrasekhar (1964), which is
+cited and not proved here. -/
 def IsLowestFrequencySq (ω2 : ℝ) : Prop :=
   IsGLB {x | ∃ ξ, st.IsDisplacement ξ ∧ st.massForm ξ ≠ 0 ∧ x = st.stiffnessForm ξ / st.massForm ξ} ω2
 

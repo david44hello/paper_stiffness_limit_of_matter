@@ -206,7 +206,8 @@ theorem isState_strain (sys : Matter N) (D : Set E3) (ϱ : MixedState N sys.d) (
       orthonormal := fun k l hk hl ↦ (ip_strain F hF (ϱ.wave k) (ϱ.wave l)).trans (h.orthonormal k l hk hl)
       support := ?_
       spin := ?_
-      exchange := ?_ }
+      exchange := ?_
+      zero := fun k hk ↦ ?_ }
   · intro k s
     filter_upwards [hq.ae (h.support k s)] with x hx hxF
     have h0 : ϱ.wave k s (fun a ↦ F.inverse (x a)) = 0 := by
@@ -230,6 +231,10 @@ theorem isState_strain (sys : Matter N) (D : Set E3) (ϱ : MixedState N sys.d) (
         = _ * (_ * ϱ.wave k s (fun a ↦ F.inverse (x a)))
     rw [h0]
     exact mul_left_comm _ _ _
+  · change strainWave F (ϱ.wave k) = 0
+    rw [h.zero k hk]
+    funext s x
+    exact mul_zero _
 
 theorem isState_dilation (sys : Matter N) (D : Set E3) (ϱ : MixedState N sys.d) (L : ℝ) (hL : 0 < L)
     (h : IsState sys D ϱ) : IsState sys (L • D) (strainState (L • 1) ϱ) := by

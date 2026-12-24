@@ -123,7 +123,8 @@ def IsGradient (D : Set E3) (i : Fin N) (ψ : Wave N d) (g : Fin 3 → Wave N d)
     (∀ s, Tendsto (fun n ↦ eLpNorm (φ n s - ψ s) 2 volume) atTop (𝓝 0)) ∧
     ∀ α s, Tendsto (fun n ↦ eLpNorm (partialD i α (φ n) s - g α s) 2 volume) atTop (𝓝 0)
 
-/-- A mixed state (density matrix) `ϱ = ∑ₖ wₖ |ψₖ⟩⟨ψₖ|`, written by its eigenvalues `wₖ` and eigenfunctions `ψₖ`. -/
+/-- A mixed state (density matrix) `ϱ = ∑ₖ wₖ |ψₖ⟩⟨ψₖ|`, written by a list of its eigenvalues `wₖ` and eigenfunctions `ψₖ`. One density matrix can have
+several lists. All definitions and theorems here are about lists, and every density matrix has one. -/
 structure MixedState (N d : ℕ) where
   /-- The eigenvalues. -/
   weight : ℕ → ℝ
@@ -132,7 +133,8 @@ structure MixedState (N d : ℕ) where
 
 /-- `ϱ` is a density matrix of the given particles in the region `D`: the eigenvalues are nonnegative with sum one, the eigenfunctions of the nonzero
 eigenvalues are orthonormal, and all functions vanish outside the region, use only the spin states that exist, and have the symmetry of the particles.
-The functions that belong to the eigenvalue zero play no part in the state; they may be zero. So a state of finite rank is included. -/
+Where the eigenvalue is zero, the function is zero, too. So a state of finite rank is included, and a function that does not belong to the state has no
+influence on its energies. -/
 structure IsState (sys : Matter N) (D : Set E3) (ϱ : MixedState N sys.d) : Prop where
   weight_nonneg : ∀ k, 0 ≤ ϱ.weight k
   weight_sum : HasSum ϱ.weight 1
@@ -142,6 +144,7 @@ structure IsState (sys : Matter N) (D : Set E3) (ϱ : MixedState N sys.d) : Prop
   spin : ∀ k s, (∃ i, sys.spinStates (sys.kind i) ≤ (s i : ℕ)) → ∀ᵐ x, ϱ.wave k s x = 0
   exchange : ∀ k i j, i ≠ j → sys.kind i = sys.kind j → ∀ s, ∀ᵐ x : Config N,
     ϱ.wave k (s ∘ Equiv.swap i j) (x ∘ Equiv.swap i j) = (if sys.fermion (sys.kind i) then -1 else 1) * ϱ.wave k s x
+  zero : ∀ k, ϱ.weight k = 0 → ϱ.wave k = 0
 
 /-- The entropy `S(ϱ) = - k_B Tr ϱ ln ϱ`; it may be infinite. -/
 def entropy (sys : Matter N) (ϱ : MixedState N sys.d) : ℝ≥0∞ :=
@@ -275,7 +278,7 @@ def idealEnergy (sys : Matter N) (Ω : Set E3) (S V : ℝ) : ℝ :=
 /-! ## Strained matter -/
 
 /-- The admitted states `𝒞_F` of the strained piece `F Ω`, for each strain `F` near `1`: they have entropy at least `S`, and the image `ϱ_F` of each
-state `ϱ` in `𝒞_1` belongs to `𝒞_F`. -/
+state `ϱ` in `𝒞_1` belongs to `𝒞_F`. A class of density matrices is the case that contains, with one list of a density matrix, all its lists. -/
 structure IsStrainClass (sys : Matter N) (Ω : Set E3) (S : ℝ) (𝒞 : (E3 →L[ℝ] E3) → Set (MixedState N sys.d)) : Prop where
   isState : ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), ∀ ϱ ∈ 𝒞 F, IsState sys (F '' Ω) ϱ
   entropy_ge : ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), ∀ ϱ ∈ 𝒞 F, ENNReal.ofReal S ≤ entropy sys ϱ
@@ -402,8 +405,9 @@ def stiffnessForm (ξ : ℝ → ℝ) : ℝ :=
 /-- `∫ ρ ξ² r² dr`. -/
 def massForm (ξ : ℝ → ℝ) : ℝ := ∫ r in (0 : ℝ)..st.R, st.ρ r * ξ r ^ 2 * r ^ 2
 
-/-- `ω₀²`, the lower end of the spectrum of the adiabatic radial oscillations: the infimum of the Rayleigh quotient over all displacements.
-If the spectrum begins with an eigenvalue, this is the lowest one, by the principle of Ledoux and Pekeris (1941) and Chandrasekhar (1964), which is cited and not proved here. -/
+/-- `ω₀²`, the infimum of the Rayleigh quotient of the adiabatic radial oscillations over all displacements. That this is the lower end of their
+spectrum, and the lowest eigenvalue if the spectrum begins with one, is the principle of Ledoux and Pekeris (1941) and Chandrasekhar (1964), which is
+cited and not proved here. -/
 def IsLowestFrequencySq (ω2 : ℝ) : Prop :=
   IsGLB {x | ∃ ξ, st.IsDisplacement ξ ∧ st.massForm ξ ≠ 0 ∧ x = st.stiffnessForm ξ / st.massForm ξ} ω2
 
@@ -485,7 +489,9 @@ theorem bulk_with_radiation_obeys_law (κ : Kinetic) (size : ℕ → ℕ) (sys :
 
 /-- "What may be added", for at least one particle in a bounded open region `Ω` of volume one: every further energy `A` that becomes proportional to
 `a` when the state is dilated by the factor `1/a`, such as Newtonian gravity between the particles or the energy in a uniform background of charge.
-The infimum of the energies with this addition obeys the law, if they are bounded below at every volume. -/
+The infimum of the energies with this addition obeys the law, if they are bounded below at every volume. `A` is a function of the list of
+eigenvalues and eigenfunctions. An energy of density matrices is the case in which `A` has the same value for all lists of one density matrix, so
+the theorem covers it. -/
 theorem matter_with_addition_obeys_law (κ : Kinetic) (sys : Matter N) (hN : 0 < N) (Ω : Set E3) (hΩ : IsOpen Ω) (hbd : Bornology.IsBounded Ω)
     (hvol : volume Ω = 1) (A : Set E3 → MixedState N sys.d → ℝ)
     (hA : ∀ (D : Set E3) (ϱ : MixedState N sys.d) (a : ℝ), 0 < a → IsState sys D ϱ → A (a⁻¹ • D) (strainState (a⁻¹ • 1) ϱ) = a * A D ϱ)
@@ -774,9 +780,10 @@ theorem shear_equality (sys : Matter N) (Ω : Set E3) (hΩ : IsOpen Ω) (hbd : B
 /-! ## Theorem 3.1 -/
 
 /-- **Theorem 3.1** (breathing mode). For a star or planet in hydrostatic equilibrium with the regular profiles of `Star.IsEquilibrium`, in
-Newtonian gravity and with no pressure at its surface, whose matter obeys `B_S ≤ 2P - (2/9)u` and `u ≤ 3P` at each place, the lower end `ω₀²` of the
-spectrum of the adiabatic radial oscillations, defined as the infimum of the Rayleigh quotient (it exists by `star_frequency_exists`), obeys `ω₀² ≤
-2|E_tot|/I`, and `E_tot ≤ 0`. Solid layers with a nonnegative, bounded, measurable shear modulus are included. -/
+Newtonian gravity and with no pressure at its surface, whose matter obeys `B_S ≤ 2P - (2/9)u` and `u ≤ 3P` at each place, the infimum `ω₀²` of the
+Rayleigh quotient of the adiabatic radial oscillations (it exists by `star_frequency_exists`) obeys `ω₀² ≤ 2|E_tot|/I`, and `E_tot ≤ 0`. This is a
+bound for the variational infimum. That it is the lower end of the spectrum is cited in the paper and not proved here. Solid layers with a
+nonnegative, bounded, measurable shear modulus are included. -/
 theorem thm_star (st : Star) (h : st.IsEquilibrium) (hstiff : ∀ r ∈ Ioo 0 st.R, st.B r ≤ 2 * st.P r - 2 / 9 * st.u r)
     (hu : ∀ r ∈ Ioo 0 st.R, st.u r ≤ 3 * st.P r) (ω2 : ℝ) (hω : st.IsLowestFrequencySq ω2) :
     ω2 ≤ 2 * |st.totalEnergy| / st.inertia ∧ st.totalEnergy ≤ 0 := by

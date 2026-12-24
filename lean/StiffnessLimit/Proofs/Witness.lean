@@ -379,7 +379,11 @@ theorem witness_matter : ∃ (sys : Matter 2) (Ω : Set E3), IsOpen Ω ∧ Borno
           omega
         exchange := fun _ i j hij hkind ↦ by
           dsimp [witnessSys] at hkind
-          exact absurd (Fin.ext hkind) hij }
+          exact absurd (Fin.ext hkind) hij
+        zero := fun k hk ↦ by
+          have hk0 : k ≠ 0 := by rintro rfl; simp [ϱ] at hk
+          dsimp only [ϱ]
+          exact if_neg hk0 }
   let Kvec : Fin 2 → ℝ := fun i ↦
     witnessSys.hbar ^ 2 * (∑ α, normSq (partialD i α ψ)) / (2 * witnessSys.m i)
   have hK : ∀ i : Fin 2, IsKineticEnergy .nonrelativistic witnessSys Ω ϱ i (Kvec i) := by

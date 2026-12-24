@@ -9,7 +9,7 @@ The comments above the compared theorems name all hypotheses. All other comments
 | Paper | Lean | How it is defined |
 | --- | --- | --- |
 | particles, statistics, spin | `Matter` | kinds of identical particles with mass, charge, number of spin states, fermions or bosons |
-| density matrix, entropy | `MixedState`, `IsState`, `entropy` | eigenvalues and orthonormal eigenfunctions; `- k_B ∑ w ln w`, which may be infinite |
+| density matrix, entropy | `MixedState`, `IsState`, `entropy` | a list of eigenvalues and orthonormal eigenfunctions, with the zero function where the eigenvalue is zero; `- k_B ∑ w ln w`, which may be infinite |
 | `p_i²` with Dirichlet walls | `IsGradient`, `IsResolvent`, `IsSpectralMeasure` | limits of smooth functions with compact support in the region, the resolvent in the weak sense, the spectral measure by its integrals of `1/(x + r)` |
 | kinetic energy | `IsKineticEnergy` | (NR) the mean of `ħ² abs(∇ψ)² / 2m`, (R) the integral of `√(xc² + m²c⁴) - mc²` with the spectral measure |
 | `E(S, V)` | `energy` | the infimum of `Tr ϱH` over all states with entropy at least `S` in the region of volume `V` with the shape of `Ω` |
@@ -20,6 +20,17 @@ The comments above the compared theorems name all hypotheses. All other comments
 | `ω₀²` | `Star.IsLowestFrequencySq` | the infimum of the Rayleigh quotient over all continuous displacements `ξ` with `ξ(0) = 0`, differentiable except at finitely many places, with a finite integral `∫ (r ξ')² dr` |
 
 For at least one particle in a bounded open region that is not empty, and for every `S`, there are states with finite energies and entropy at least `S` (`states_of_every_entropy_exist`), so the infimum `E(S, V)` is not taken over an empty set. For a star in equilibrium the integral in the Rayleigh quotient exists for every displacement (`stiffness_integrable`). `witness_matter`, `witness_shear` and `witness_star` in the library show that the hypotheses of Theorems 2.1, 2.7 and 3.1 can hold together, for the first two in case (NR): two interacting particles, one free particle whose state follows the strain, and a uniform sphere of ideal gas.
+
+## Lists and density matrices
+
+The Lean theorems are about lists `ϱ` of eigenvalues `wₖ` and eigenfunctions `ψₖ`. Every density matrix has such a list, with the zero function where `wₖ = 0`. It can have several: in another order, with another orthonormal basis of an eigenspace, or with zeros in between. Entropy, kinetic energy and Coulomb energy are the same for all lists of one density matrix, so `E(S, V)` is the infimum over density matrices. This is a remark and not a theorem of the library, and no proof uses it.
+
+Two theorems have a function or a class of lists as input. This is how density matrices enter there:
+
+- **A further energy** (`matter_with_addition_obeys_law`). An energy `B(D, ·)` of density matrices in the region `D` gives the function `A D ϱ = B(D, ∑ₖ wₖ |ψₖ⟩⟨ψₖ|)`, which has the same value for all lists of one density matrix. If `B` becomes `a B` when the density matrix is dilated by the factor `1/a`, then `A` fulfils the hypothesis of the theorem, because the dilated list is a list of the dilated density matrix.
+- **The admitted states** (`IsStrainClass`, Theorem 2.7). A class of density matrices for each strain `F` gives the class `𝒞_F` of all lists of its members. If the strained images of the density matrices for `F = 1` belong to the class for `F`, the same is true for the lists.
+
+The theorems do not ask that `A` or `𝒞_F` treats all lists of one density matrix alike. For an `A` or `𝒞_F` that does not, they are statements about lists only.
 
 ## Where a proof takes another route than the paper
 
@@ -49,5 +60,5 @@ For at least one particle in a bounded open region that is not empty, and for ev
 5. For matter in bulk the library has the law and what follows from it: Corollary 2.2, the upper bound of Corollary 2.4, and Corollary 2.5. The lower bound of Corollary 2.4, Corollary 2.6 and Theorem 2.7 are for `N` particles in a region. The remark on the constant 1/9 is proved for one electron and one proton in a cube, and for other matter under the hypotheses of `one_ninth_is_best`. It is not proved for hydrogen in bulk.
 6. That the value `k₁` of the electrons alone at zero temperature is a lower bound of the density of kinetic energy.
 7. The moduli as speeds of sound, `M = B_S + (4/3)μ` in isotropic matter, and the choices (ii) and (iii) of the admitted states before Theorem 2.7. Of the two cases of equality the first is proved (`shear_equality`), the classical crystal is not.
-8. That `ω₀²` is an eigenvalue is a cited fact (Ledoux and Pekeris, Chandrasekhar). The library proves that no eigenvalue lies below it. Modes are defined for fluid stars only.
+8. That `ω₀²`, the infimum of the Rayleigh quotient, is the lower end of the spectrum of the radial oscillations, and that it is an eigenvalue. These are cited facts (Ledoux and Pekeris, Chandrasekhar). The library proves for fluid stars that no eigenvalue lies below it. Modes are defined for fluid stars only.
 9. Table 1, Section 4 and the appendix.

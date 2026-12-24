@@ -101,7 +101,9 @@ theorem bulk_with_radiation_obeys_law (κ : Kinetic) (size : ℕ → ℕ) (sys :
 
 /-- "What may be added", for at least one particle in a bounded open region `Ω` of volume one: every further energy `A` that becomes proportional to
 `a` when the state is dilated by the factor `1/a`, such as Newtonian gravity between the particles or the energy in a uniform background of charge.
-The infimum of the energies with this addition obeys the law, if they are bounded below at every volume. -/
+The infimum of the energies with this addition obeys the law, if they are bounded below at every volume. `A` is a function of the list of
+eigenvalues and eigenfunctions. An energy of density matrices is the case in which `A` has the same value for all lists of one density matrix, so
+the theorem covers it. -/
 theorem matter_with_addition_obeys_law (κ : Kinetic) (sys : Matter N) (hN : 0 < N) (Ω : Set E3) (hΩ : IsOpen Ω) (hbd : Bornology.IsBounded Ω)
     (hvol : volume Ω = 1) (A : Set E3 → MixedState N sys.d → ℝ)
     (hA : ∀ (D : Set E3) (ϱ : MixedState N sys.d) (a : ℝ), 0 < a → IsState sys D ϱ → A (a⁻¹ • D) (strainState (a⁻¹ • 1) ϱ) = a * A D ϱ)
@@ -409,9 +411,10 @@ theorem gas_with_radiation_exponent (β : ℝ) (h₀ : 0 ≤ β) (h₁ : β ≤ 
   prove_gas_with_radiation_exponent β h₀ h₁
 
 /-- **Theorem 3.1** (breathing mode). For a star or planet in hydrostatic equilibrium with the regular profiles of `Star.IsEquilibrium`, in
-Newtonian gravity and with no pressure at its surface, whose matter obeys `B_S ≤ 2P - (2/9)u` and `u ≤ 3P` at each place, the lower end `ω₀²` of the
-spectrum of the adiabatic radial oscillations, defined as the infimum of the Rayleigh quotient (it exists by `star_frequency_exists`), obeys `ω₀² ≤
-2|E_tot|/I`, and `E_tot ≤ 0`. Solid layers with a nonnegative, bounded, measurable shear modulus are included. -/
+Newtonian gravity and with no pressure at its surface, whose matter obeys `B_S ≤ 2P - (2/9)u` and `u ≤ 3P` at each place, the infimum `ω₀²` of the
+Rayleigh quotient of the adiabatic radial oscillations (it exists by `star_frequency_exists`) obeys `ω₀² ≤ 2|E_tot|/I`, and `E_tot ≤ 0`. This is a
+bound for the variational infimum. That it is the lower end of the spectrum is cited in the paper and not proved here. Solid layers with a
+nonnegative, bounded, measurable shear modulus are included. -/
 theorem thm_star (st : Star) (h : st.IsEquilibrium) (hstiff : ∀ r ∈ Ioo 0 st.R, st.B r ≤ 2 * st.P r - 2 / 9 * st.u r)
     (hu : ∀ r ∈ Ioo 0 st.R, st.u r ≤ 3 * st.P r) (ω2 : ℝ) (hω : st.IsLowestFrequencySq ω2) :
     ω2 ≤ 2 * |st.totalEnergy| / st.inertia ∧ st.totalEnergy ≤ 0 :=

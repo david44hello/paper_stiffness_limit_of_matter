@@ -510,7 +510,7 @@ private lemma coulomb_half (sys : Matter N) (D : Set E3) :
   refine ⟨C, fun ϱ K U hϱ h ↦ hC ?_⟩
   rw [one_smul]
   obtain ⟨hK, A, hA, hU⟩ := h
-  refine ⟨ϱ, K, 2 * U, ⟨hϱ.1, hϱ.2, hϱ.3, hϱ.4, hϱ.5, hϱ.6, hϱ.7⟩, by simp, ⟨hK, A, hA, ?_⟩, rfl⟩
+  refine ⟨ϱ, K, 2 * U, ⟨hϱ.1, hϱ.2, hϱ.3, hϱ.4, hϱ.5, hϱ.6, hϱ.7, hϱ.8⟩, by simp, ⟨hK, A, hA, ?_⟩, rfl⟩
   rw [hU, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [Finset.mul_sum]

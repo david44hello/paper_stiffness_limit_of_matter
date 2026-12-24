@@ -4,11 +4,11 @@ project:
     How stiff matter made of electrons and nuclei can be: a concavity law and its limits for bulk, shear and
     stars
   description: >-
-    All numbered results of the paper, for N point charges with spin and statistics in a bounded open region
-    with Dirichlet walls. States are density matrices, and E(S, V) is the infimum of the energy over all states
-    with entropy at least S in the region of volume V and a fixed shape, counted from separated charges at rest.
-    (NR) means kinetic energy p^2/2m, (R) means sqrt(p^2c^2 + m^2c^4) - mc^2; in case (R) the Hamiltonian is
-    assumed to be bounded below in all regions that occur, in case (NR) this is proved
+    The numbered results of the paper, those on matter for N point charges with spin and statistics in a bounded
+    open region with Dirichlet walls. States are density matrices, and E(S, V) is the infimum of the energy over
+    all states with entropy at least S in the region of volume V and a fixed shape, counted from separated
+    charges at rest. (NR) means kinetic energy p^2/2m, (R) means sqrt(p^2c^2 + m^2c^4) - mc^2; in case (R) the
+    Hamiltonian is assumed to be bounded below in all regions that occur, in case (NR) this is proved
     (nonrelativistic_bounded_below, nonrelativistic_coulomb_finite). For N > 0 and every S there are states with
     finite energies and entropy at least S (states_of_every_entropy_exist). (thm_concave) Theorem 2.1: E(S,
     a^-3)/a is a concave function of a. (matter_obeys_law, matter_with_radiation_obeys_law,
@@ -40,10 +40,10 @@ project:
     one. (thm_star, star_virial, star_frequency_exists, star_mode, star_uniform) Theorem 3.1: for a spherical
     star or planet in hydrostatic equilibrium in Newtonian gravity, without surface pressure, with bounded,
     positive, piecewise continuous density rho and bulk modulus, whose matter has an energy density u with B_S
-    <= 2P - (2/9)u and u <= 3P at each place, the lowest squared frequency of radial oscillations, defined as
-    the infimum of the Rayleigh quotient, is at most 2 abs(E_tot)/I, where E_tot is the internal plus the
-    gravitational energy and I the integral of rho r^2 over the volume, with equality for a sphere of uniform
-    density made of a nonrelativistic monatomic ideal gas.
+    <= 2P - (2/9)u and u <= 3P at each place, the infimum of the Rayleigh quotient of the radial oscillations, a
+    variational bound that stands for the lowest squared frequency, is at most 2 abs(E_tot)/I, where E_tot is
+    the internal plus the gravitational energy and I the integral of rho r^2 over the volume, with equality for
+    a sphere of uniform density made of a nonrelativistic monatomic ideal gas.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -102,37 +102,41 @@ summary:
     How stiff matter made of electrons and nuclei can be: a concavity law and its limits for bulk, shear and
     stars
   abstract: >-
-    Machine-checked proofs of the numbered results of the source paper. At fixed entropy the energy of
-    nonrelativistic electrons and nuclei, times V^(1/3), is a concave function of V^(-1/3). So the adiabatic
-    bulk modulus is at most 2P - (2/9)E/V wherever it exists. The library also proves the relativistic version
-    for Hamiltonians that are bounded below, the version for matter in bulk where the thermodynamic limit
-    exists, best constants, bounds of the pressure from one or two known states, limits for shear and
-    longitudinal sound averaged over directions, and a limit for the square of the lowest radial frequency of
-    stars and planets, which is defined as the infimum of the Rayleigh quotient. The theorems on matter in bulk
-    take the existence of the thermodynamic limit as a hypothesis, which is a theorem of Lebowitz and Lieb for
-    neutral nonrelativistic electrons and nuclei. The other theorems assume no result of others; radiation and
-    the classical crystal enter by their equations of state.
+    Machine-checked proofs of the numbered results of the source paper, those on matter for finitely many
+    particles. At fixed entropy the energy of nonrelativistic electrons and nuclei, times V^(1/3), is a concave
+    function of V^(-1/3). So the adiabatic bulk modulus is at most 2P - (2/9)E/V wherever it exists. The library
+    also proves the relativistic version for Hamiltonians that are bounded below, the version for matter in bulk
+    where the thermodynamic limit exists, best constants, bounds of the pressure from one or two known states
+    (the lower bound from one state only for finitely many nonrelativistic particles, with a number that is at
+    most the density of kinetic energy of their ideal gas as input; it is not proved for matter in bulk, nor
+    that the value of the electrons alone is such a number), limits for shear and longitudinal sound averaged
+    over directions, and a limit for the infimum of the Rayleigh quotient of the radial oscillations of stars
+    and planets. That this infimum is the lowest squared frequency is not proved in Lean. The theorems on matter
+    in bulk take the existence of the thermodynamic limit as a hypothesis, which is a theorem of Lebowitz and
+    Lieb for neutral nonrelativistic electrons and nuclei. The other theorems assume no result of others;
+    radiation and the classical crystal enter by their equations of state.
 status:
   scope: >-
-    The 37 compared theorems state all numbered results of the paper and the remarks on radiation, further
-    energies, matter in bulk, the constant 1/9 and equality for shear. Hypotheses: in case (R) the Hamiltonian
-    is bounded below (for Theorem 2.7 in the regions F Omega for F near 1); a state reaches the least energy
-    where its Coulomb energy appears; with a further energy the total energy is bounded below at every volume;
-    in one_ninth_is_best a state with the lowest kinetic energy has a negative Coulomb energy; the matter of a
-    star obeys B_S <= 2P - (2/9)u and u <= 3P at each place, as in the paper; the energy per particle in bulk is
-    finite at every volume; in bulk_obeys_law and bulk_with_radiation_obeys_law the free energy per particle has
-    a limit for large systems (IsBulkLimit), which for neutral electrons and nuclei in case (NR) is a theorem of
-    Lebowitz and Lieb and the only result of others that is a hypothesis. In case (R) the free energies of
-    finite systems are assumed to be finite (free_energy_jointly_concave, IsBulkLimit); in case (NR) this is
-    proved. The spectral theorem for the Dirichlet operators and the lower bound of the nonrelativistic
-    Hamiltonian are proved in the library. Not formalized are: a frozen magnetic field; the crystal as a limit
-    of large masses; radiation beyond its formula for a large cavity; the ultrarelativistic gas; the existence
-    of the thermodynamic limit; Corollary 2.6, Theorem 2.7 and the lower bound of Corollary 2.4 for matter in
-    bulk; the constant 1/9 for hydrogen in bulk and for any number of electrons and protons; the value of the
-    kinetic energy of the electrons alone; the moduli as speeds of sound; the choices (ii) and (iii) of the
-    admitted states before Theorem 2.7 and the shear modulus of the classical crystal; that the lowest frequency
-    is an eigenvalue; Table 1, Section 4 and the appendix. The last section of WHAT_TO_READ.md lists all of
-    this.
+    The 37 compared theorems state the numbered results of the paper, those on matter for finitely many
+    particles, and the remarks on radiation, further energies, matter in bulk, the constant 1/9 and equality for
+    shear. Hypotheses: in case (R) the Hamiltonian is bounded below (for Theorem 2.7 in the regions F Omega for
+    F near 1); a state reaches the least energy where its Coulomb energy appears; with a further energy the
+    total energy is bounded below at every volume; in one_ninth_is_best a state with the lowest kinetic energy
+    has a negative Coulomb energy; the matter of a star obeys B_S <= 2P - (2/9)u and u <= 3P at each place, as
+    in the paper; the energy per particle in bulk is finite at every volume; in bulk_obeys_law and
+    bulk_with_radiation_obeys_law the free energy per particle has a limit for large systems (IsBulkLimit),
+    which for neutral electrons and nuclei in case (NR) is a theorem of Lebowitz and Lieb and the only result of
+    others that is a hypothesis. In case (R) the free energies of finite systems are assumed to be finite
+    (free_energy_jointly_concave, IsBulkLimit); in case (NR) this is proved. The spectral theorem for the
+    Dirichlet operators and the lower bound of the nonrelativistic Hamiltonian are proved in the library. Not
+    formalized are: a frozen magnetic field; the crystal as a limit of large masses; radiation beyond its
+    formula for a large cavity; the ultrarelativistic gas; the existence of the thermodynamic limit; Corollary
+    2.6, Theorem 2.7 and the lower bound of Corollary 2.4 for matter in bulk; the constant 1/9 for hydrogen in
+    bulk and for any number of electrons and protons; that the kinetic energy of the electrons alone can stand
+    for k_1 in the lower bound of Corollary 2.4; the moduli as speeds of sound; the choices (ii) and (iii) of
+    the admitted states before Theorem 2.7 and the shear modulus of the classical crystal; that the infimum of
+    the Rayleigh quotient of a star is the lower end of the spectrum, and that it is an eigenvalue; Table 1,
+    Section 4 and the appendix. The last section of WHAT_TO_READ.md lists all of this.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -144,14 +148,17 @@ automation:
 fidelity:
   divergences: >-
     The operator p^2 with Dirichlet conditions is given by its closed quadratic form, the relativistic kinetic
-    energy by the spectral measure of p^2. A density matrix is given by eigenvalues and eigenfunctions. An
-    optional Newtonian attraction between the particles is included in the pair energy; it is zero in the
-    setting of the paper. Corollary 2.2, the upper bound of Corollary 2.4 and Corollary 2.5 are stated for every
-    curve that obeys the law. In case (R) Theorem 2.7 asks for the lower bound of the Hamiltonian in the
-    strained regions, the paper only in the regions L Omega. In the theorems on the constant 1/9 the pressure is
-    a one-sided derivative. The lowest frequency of a star is the infimum of the Rayleigh quotient. Theorem 2.7
-    in case (R) is proved with an integral of resolvents and their minimum principle and not with the equation
-    XD + DX of the paper. WHAT_TO_READ.md has the details.
+    energy by the spectral measure of p^2. A density matrix is given by a list of eigenvalues and
+    eigenfunctions, with the zero function where the eigenvalue is zero. An optional Newtonian attraction
+    between the particles is included in the pair energy; it is zero in the setting of the paper. Corollary 2.2,
+    the upper bound of Corollary 2.4 and Corollary 2.5 are stated for every curve that obeys the law. In case
+    (R) Theorem 2.7 asks for the lower bound of the Hamiltonian in the strained regions, the paper only in the
+    regions L Omega. In the theorems on the constant 1/9 the pressure is a one-sided derivative. The infimum of
+    the Rayleigh quotient stands for the lowest squared frequency of a star. A further energy and a class of
+    admitted states are given on lists of eigenvalues and eigenfunctions; an energy or a class of density
+    matrices is the case that treats all lists of one density matrix alike. Theorem 2.7 in case (R) is proved
+    with an integral of resolvents and their minimum principle and not with the equation XD + DX of the paper.
+    WHAT_TO_READ.md has the details.
 review:
   status: agent-reviewed
   reviewers: [Claude]
