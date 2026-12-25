@@ -33,8 +33,8 @@ theorem bounded_below (κ : Kinetic) (sys : Matter N) (Ω : Set E3) (hb : κ = .
   | relativistic => exact hb rfl
 
 theorem bounded_below_strained (κ : Kinetic) (sys : Matter N) (Ω : Set E3)
-    (hb : κ = .relativistic → ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), BddBelow (energies κ sys (F '' Ω) 0)) :
-    ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), BddBelow (energies κ sys (F '' Ω) 0) := by
+    (hb : κ = .relativistic → ∀ᶠ (F : E3 →L[ℝ] E3) in 𝓝 (1 : E3 →L[ℝ] E3), BddBelow (energies κ sys (F '' Ω) 0)) :
+    ∀ᶠ (F : E3 →L[ℝ] E3) in 𝓝 (1 : E3 →L[ℝ] E3), BddBelow (energies κ sys (F '' Ω) 0) := by
   cases κ with
   | nonrelativistic =>
     refine Eventually.of_forall fun F ↦ ?_

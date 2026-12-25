@@ -361,7 +361,7 @@ Coulomb energy `U`. Then the bulk modulus and the shear modulus and the longitud
 (2.10), and the bulk modulus obeys `B_S ≤ 2P - (2/9)E/V`. In case (R) the Hamiltonian is assumed to be bounded below in the region `FΩ` for every
 strain `F` near `1`; the paper asks this for the regions `LΩ`. In case (NR) this is proved. -/
 theorem thm_shear (κ : Kinetic) (sys : Matter N) (Ω : Set E3) (hΩ : IsOpen Ω) (hbd : Bornology.IsBounded Ω) (hne : Ω.Nonempty)
-    (hb : κ = .relativistic → ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), BddBelow (energies κ sys (F '' Ω) 0))
+    (hb : κ = .relativistic → ∀ᶠ (F : E3 →L[ℝ] E3) in 𝓝 (1 : E3 →L[ℝ] E3), BddBelow (energies κ sys (F '' Ω) 0))
     (S : ℝ) (𝒞 : (E3 →L[ℝ] E3) → Set (MixedState N sys.d)) (h𝒞 : IsStrainClass sys Ω S 𝒞)
     (h2 : StrainTwiceDiff (strainEnergy κ sys Ω 𝒞)) (ϱ : MixedState N sys.d) (hϱ : ϱ ∈ 𝒞 1) (K U : ℝ)
     (hKU : HasEnergies κ sys Ω ϱ K U) (hmin : strainEnergy κ sys Ω 𝒞 1 = K + U) :

@@ -6,11 +6,13 @@ project:
   description: >-
     The numbered results of the paper, those on matter for N point charges with spin and statistics in a bounded open
     region with Dirichlet walls. States are density matrices, and E(S, V) is the infimum of the energy over all states
-    with entropy at least S in the region of volume V and a fixed shape, counted from separated charges at rest. (NR)
-    means kinetic energy p^2/2m, (R) means sqrt(p^2c^2 + m^2c^4) - mc^2; in case (R) the Hamiltonian is assumed to be
-    bounded below in all regions that occur, in case (NR) this is proved (nonrelativistic_bounded_below,
-    nonrelativistic_coulomb_finite). For N > 0 and every S there are states with finite energies and entropy at least
-    S (states_of_every_entropy_exist). (thm_concave) Theorem 2.1: E(S, a^-3)/a is a concave function of a.
+    with finite mean kinetic and Coulomb energy and entropy at least S in the region of volume V and a fixed shape,
+    counted from separated charges at rest. (NR) means kinetic energy p^2/2m, (R) means sqrt(p^2c^2 + m^2c^4) - mc^2;
+    in case (R) the Hamiltonian is assumed to be bounded below in all regions that occur (and for the free energy and
+    matter in bulk, the free energies of the finite systems are assumed to be finite), in case (NR) lower boundedness
+    and finiteness of the Coulomb energy from finite kinetic energy are proved (nonrelativistic_bounded_below,
+    nonrelativistic_coulomb_finite; in case (R) finiteness of the Coulomb energy is not proved here). For N > 0 and every
+    S there are states with finite energies and entropy at least S (states_of_every_entropy_exist). (thm_concave) Theorem 2.1: E(S, a^-3)/a is a concave function of a.
     (matter_obeys_law, matter_with_radiation_obeys_law, matter_with_addition_obeys_law) It does not decrease, and the
     same holds with black-body radiation and with further energies that scale like 1/length, if the total energy with
     the addition is bounded below at every volume. (free_energy_jointly_concave, bulk_obeys_law,
@@ -43,9 +45,11 @@ project:
     is never positive. (thm_shear, thm_shear_nonrelativistic, shear_equality, all_states_strain_class) Theorem 2.7:
     limits for the bulk modulus, B_S <= (5/3)P - (1/9)U/V, and, averaged over directions, for the shear modulus, mu <=
     P - (7/15)U/V, and the modulus of longitudinal sound, M <= 3P - (11/15)U/V, in case (NR) also mu <= (12/5)P -
-    (14/15)E/V and M <= (26/5)P - (22/15)E/V, for an admitted class of states that contains the strained images of its
-    states, where the infimum of the energies of the strained piece is twice differentiable at F = 1 and is reached
-    there, and in case (NR) their equality when the only admitted state is the strained image of the original one.
+    (14/15)E/V and M <= (26/5)P - (22/15)E/V, for an admitted class of states with entropy at least S that contains, for
+    F near 1, the strained images of all states admitted at F = 1, where the infimum of the energies of the strained
+    piece is twice differentiable at F = 1 and is reached there, and in case (NR) equality in the limits for the shear
+    modulus and the modulus of longitudinal sound when the only admitted state is the strained image of the original
+    one.
     (thm_star, star_virial, star_frequency_exists, star_mode, star_uniform) Theorem 3.1: for a spherical star or
     planet in hydrostatic equilibrium in Newtonian gravity, without surface pressure, with bounded, positive,
     piecewise continuous density rho and bulk modulus, whose matter has an energy density u with B_S <= 2P - (2/9)u
@@ -115,7 +119,8 @@ summary:
     particles. At fixed entropy the energy of nonrelativistic electrons and nuclei, times V^(1/3), is a concave
     function of V^(-1/3). So the adiabatic bulk modulus is at most 2P - (2/9)E/V wherever it exists. The library
     also proves the relativistic version for Hamiltonians that are bounded below, the version for matter in bulk
-    where the thermodynamic limit exists, best constants, bounds of the pressure from one or two known states
+    where the thermodynamic limit exists and the energy per particle is finite at every volume (in case (R) also the
+    free energies of the finite systems), best constants, bounds of the pressure from one or two known states
     (the lower bound from one state only for finitely many nonrelativistic particles, with a number that is at
     most the density of kinetic energy of their ideal gas as input; it is not proved for matter in bulk, nor
     that the value of the electrons alone is such a number), limits for shear and longitudinal sound averaged
@@ -135,10 +140,12 @@ status:
     in the paper; the energy per particle in bulk is finite at every volume; in bulk_obeys_law and
     bulk_with_radiation_obeys_law the free energy per particle has a limit for large systems (IsBulkLimit),
     which for neutral electrons and nuclei in case (NR) is a theorem of Lebowitz and Lieb and the only result of
-    others that is a hypothesis. In case (R) the free energies of finite systems are assumed to be finite
-    (free_energy_jointly_concave, IsBulkLimit); in case (NR) this is proved. The spectral theorem for the
-    Dirichlet operators and the lower bound of the nonrelativistic Hamiltonian are proved in the library. Not
-    formalized are: a frozen magnetic field; the crystal as a limit of large masses; radiation beyond its
+    others that is a hypothesis; in cor_stiff_isothermal the supremum e(s, v) = sup_T [f + Ts] is reached at a
+    positive temperature and both curves are twice differentiable in volume. In case (R) the free energies of finite
+    systems are assumed to be finite (free_energy_jointly_concave, IsBulkLimit); in case (NR) this is proved. The
+    spectral theorem for the Dirichlet operators and the lower bound of the nonrelativistic Hamiltonian are proved in
+    the library. Not formalized are: a frozen magnetic field; finiteness of the Coulomb energy in case (R); the
+    isothermal modulus of Corollary 2.2 for finite N; the crystal as a limit of large masses; radiation beyond its
     formula for a large cavity; the ultrarelativistic gas; the existence of the thermodynamic limit; Corollary
     2.6, Theorem 2.7 and the lower bound of Corollary 2.4 for matter in bulk; the constant 1/9 for hydrogen in
     bulk and for any number of electrons and protons; that the kinetic energy of the electrons alone can stand
@@ -159,8 +166,10 @@ fidelity:
     The operator p^2 with Dirichlet conditions is given by its closed quadratic form, the relativistic kinetic
     energy by the spectral measure of p^2. A density matrix is given by a list of eigenvalues and
     eigenfunctions, with the zero function where the eigenvalue is zero. An optional Newtonian attraction
-    between the particles is included in the pair energy; it is zero in the setting of the paper. Corollary 2.2,
-    the upper bound of Corollary 2.4 and Corollary 2.5 are stated for every curve that obeys the law. In case
+    between the particles is included in the pair energy; it is zero in the setting of the paper. Corollary 2.2 without
+    its isothermal part, the upper bound of Corollary 2.4 and Corollary 2.5 are stated for every curve that obeys the
+    law. The isothermal part is stated for e(s, v) = sup_T [f + Ts], where the supremum is reached at a positive
+    temperature. In case
     (R) Theorem 2.7 asks for the lower bound of the Hamiltonian in the strained regions, the paper only in the
     regions L Omega. In the theorems on the constant 1/9 the pressure is a one-sided derivative. The infimum of
     the Rayleigh quotient stands for the lowest squared frequency of a star. A further energy and a class of
@@ -175,7 +184,7 @@ review:
 alignment:
   namespace: StiffnessLimit
   statements:
-  - source: "Section 2.1. States with finite energies and an entropy as large as one likes exist. At least one particle, open bounded region that is not empty."
+  - source: "Needed for (2.2). States with finite energies and an entropy as large as one likes exist. At least one particle, open bounded region that is not empty."
     lean: StiffnessLimit.states_of_every_entropy_exist
     module: RegistryChallenge
     status: proved
@@ -239,7 +248,7 @@ alignment:
     lean: StiffnessLimit.cor_coulomb_radiation
     module: RegistryChallenge
     status: proved
-  - source: "(2.5) and (2.6). The same without radiation, and 3PV = 2K + U in case (NR). The conditions of Theorem 2.1, where the energy is twice differentiable in V. The energy at V is reached by a state with mean Coulomb energy U and mean kinetic energy K."
+  - source: "(2.6) and the last form of (2.5), without radiation, and 3PV = 2K + U in case (NR). The conditions of Theorem 2.1, where the energy is twice differentiable in V. The energy at V is reached by a state with mean Coulomb energy U and mean kinetic energy K."
     lean: StiffnessLimit.cor_coulomb
     module: RegistryChallenge
     status: proved
@@ -315,7 +324,7 @@ alignment:
     lean: StiffnessLimit.star_frequency_exists
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 3.1, step 2. The squared frequency of a mode is its Rayleigh quotient, so no eigenvalue lies below ω_0^2. Fluid stars. Equilibrium profile as in Theorem 3.1."
+  - source: "Theorem 3.1, step 2. The squared frequency of a mode with a continuous displacement ξ and a finite integral of (r ξ')^2 is its Rayleigh quotient, so no eigenvalue of such a mode lies below ω_0^2. Fluid stars. Equilibrium profile as in Theorem 3.1."
     lean: StiffnessLimit.star_mode
     module: RegistryChallenge
     status: proved
