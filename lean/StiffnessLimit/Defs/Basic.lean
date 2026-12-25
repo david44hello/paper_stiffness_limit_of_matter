@@ -217,7 +217,7 @@ def pressure (E : ℝ → ℝ) (V : ℝ) : ℝ := -deriv E V
 def bulkModulus (E : ℝ → ℝ) (V : ℝ) : ℝ := -V * deriv (pressure E) V
 
 /-- `E` is twice differentiable at `V`. -/
-def TwiceDiffAt (E : ℝ → ℝ) (V : ℝ) : Prop := (∀ᶠ W in 𝓝 V, DifferentiableAt ℝ E W) ∧ DifferentiableAt ℝ (deriv E) V
+def TwiceDiffAt (E : ℝ → ℝ) (V : ℝ) : Prop := (∀ᶠ (W : ℝ) in 𝓝 V, DifferentiableAt ℝ E W) ∧ DifferentiableAt ℝ (deriv E) V
 
 /-- The law of the paper for a curve `E` of energy against volume at fixed entropy: with `a = V^(-1/3)` the function `E / a` of `a` is concave,
 and it does not decrease. -/
@@ -278,9 +278,9 @@ def idealEnergy (sys : Matter N) (Ω : Set E3) (S V : ℝ) : ℝ :=
 /-- The admitted states `𝒞_F` of the strained piece `F Ω`, for each strain `F` near `1`: they have entropy at least `S`, and the image `ϱ_F` of each
 state `ϱ` in `𝒞_1` belongs to `𝒞_F`. A class of density matrices is the case that contains, with one list of a density matrix, all its lists. -/
 structure IsStrainClass (sys : Matter N) (Ω : Set E3) (S : ℝ) (𝒞 : (E3 →L[ℝ] E3) → Set (MixedState N sys.d)) : Prop where
-  isState : ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), ∀ ϱ ∈ 𝒞 F, IsState sys (F '' Ω) ϱ
-  entropy_ge : ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), ∀ ϱ ∈ 𝒞 F, ENNReal.ofReal S ≤ entropy sys ϱ
-  strain_mem : ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), ∀ ϱ ∈ 𝒞 1, strainState F ϱ ∈ 𝒞 F
+  isState : ∀ᶠ (F : E3 →L[ℝ] E3) in 𝓝 (1 : E3 →L[ℝ] E3), ∀ ϱ ∈ 𝒞 F, IsState sys (F '' Ω) ϱ
+  entropy_ge : ∀ᶠ (F : E3 →L[ℝ] E3) in 𝓝 (1 : E3 →L[ℝ] E3), ∀ ϱ ∈ 𝒞 F, ENNReal.ofReal S ≤ entropy sys ϱ
+  strain_mem : ∀ᶠ (F : E3 →L[ℝ] E3) in 𝓝 (1 : E3 →L[ℝ] E3), ∀ ϱ ∈ 𝒞 1, strainState F ϱ ∈ 𝒞 F
 
 /-- The infimum `E(F)` of the energies in `𝒞_F`. -/
 def strainEnergy (κ : Kinetic) (sys : Matter N) (Ω : Set E3) (𝒞 : (E3 →L[ℝ] E3) → Set (MixedState N sys.d))
@@ -289,7 +289,7 @@ def strainEnergy (κ : Kinetic) (sys : Matter N) (Ω : Set E3) (𝒞 : (E3 →L[
 
 /-- The function `E(F)` of the strain is twice differentiable at `F = 1`. -/
 def StrainTwiceDiff (E : (E3 →L[ℝ] E3) → ℝ) : Prop :=
-  (∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), DifferentiableAt ℝ E F) ∧ DifferentiableAt ℝ (fderiv ℝ E) 1
+  (∀ᶠ (F : E3 →L[ℝ] E3) in 𝓝 (1 : E3 →L[ℝ] E3), DifferentiableAt ℝ E F) ∧ DifferentiableAt ℝ (fderiv ℝ E) 1
 
 /-- The matrix `m nᵀ`, that is `x ↦ (n · x) m`. -/
 def dyad (m n : E3) : E3 →L[ℝ] E3 := (innerSL ℝ n).smulRight m

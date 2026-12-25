@@ -203,13 +203,6 @@ private lemma tendsto_dilation : Tendsto (fun a : ℝ ↦ a⁻¹ • (1 : E3 →
   have h : ContinuousAt (fun a : ℝ ↦ a⁻¹ • (1 : E3 →L[ℝ] E3)) 1 := (continuousAt_inv₀ one_ne_zero).smul continuousAt_const
   simpa [ContinuousAt] using h
 
-/-- In the statements of the theorems the strain `F` under `hb` is read as a function near `1` in the topology of pointwise
-convergence. This contains the continuous linear maps near `1`, and only they are used. -/
-private lemma eventually_linear {p : (E3 → E3) → Prop} (h : ∀ᶠ F in 𝓝 ((1 : E3 →L[ℝ] E3) : E3 → E3), p F) :
-    ∀ᶠ F : E3 →L[ℝ] E3 in 𝓝 1, p F :=
-  have hcont : Continuous fun F : E3 →L[ℝ] E3 ↦ (F : E3 → E3) := continuous_pi fun x ↦ (ContinuousLinearMap.apply ℝ E3 x).continuous
-  hcont.continuousAt.eventually h
-
 /-- The whole proof, before the numbers are inserted: `t` is `tr T / V`. -/
 private lemma shear_bounds (κ : Kinetic) (sys : Matter N) (Ω : Set E3) (hΩ : IsOpen Ω) (hbd : Bornology.IsBounded Ω) (hne : Ω.Nonempty)
     (hspec : κ = .relativistic → SpectralTheorem sys)
@@ -270,7 +263,7 @@ private lemma shear_bounds (κ : Kinetic) (sys : Matter N) (Ω : Set E3) (hΩ : 
 
 theorem prove_thm_shear (κ : Kinetic) (sys : Matter N) (Ω : Set E3) (hΩ : IsOpen Ω) (hbd : Bornology.IsBounded Ω) (hne : Ω.Nonempty)
     (hspec : κ = .relativistic → SpectralTheorem sys)
-    (hb : ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), BddBelow (energies κ sys (F '' Ω) 0))
+    (hb : ∀ᶠ (F : E3 →L[ℝ] E3) in 𝓝 (1 : E3 →L[ℝ] E3), BddBelow (energies κ sys (F '' Ω) 0))
     (S : ℝ) (𝒞 : (E3 →L[ℝ] E3) → Set (MixedState N sys.d)) (h𝒞 : IsStrainClass sys Ω S 𝒞)
     (h2 : StrainTwiceDiff (strainEnergy κ sys Ω 𝒞)) (ϱ : MixedState N sys.d) (hϱ : ϱ ∈ 𝒞 1) (K U : ℝ)
     (hKU : HasEnergies κ sys Ω ϱ K U) (hmin : strainEnergy κ sys Ω 𝒞 1 = K + U) :
@@ -281,14 +274,14 @@ theorem prove_thm_shear (κ : Kinetic) (sys : Matter N) (Ω : Set E3) (hΩ : IsO
     B ≤ 5 / 3 * P - 1 / 9 * (U / V) ∧ shearModulus E V ≤ P - 7 / 15 * (U / V) ∧
       longitudinalModulus E V ≤ 3 * P - 11 / 15 * (U / V) ∧ B ≤ 2 * P - 2 / 9 * ((K + U) / V) := by
   intro V E P B
-  obtain ⟨t, p, hPt, hM, hμ, hPp, hp, hB, -⟩ := shear_bounds κ sys Ω hΩ hbd hne hspec (eventually_linear hb) S 𝒞 h𝒞 (E := E) rfl h2 hϱ hKU hmin
+  obtain ⟨t, p, hPt, hM, hμ, hPp, hp, hB, -⟩ := shear_bounds κ sys Ω hΩ hbd hne hspec hb S 𝒞 h𝒞 (E := E) rfl h2 hϱ hKU hmin
     (V := V) (P := P) rfl rfl
   have hB' : B ≤ 2 * P - 2 / 9 * (K / V + U / V) := hB
   refine ⟨by linarith, by linarith, by linarith, ?_⟩
   rwa [add_div]
 
 theorem prove_thm_shear_nonrelativistic (sys : Matter N) (Ω : Set E3) (hΩ : IsOpen Ω) (hbd : Bornology.IsBounded Ω) (hne : Ω.Nonempty)
-    (hb : ∀ᶠ F in 𝓝 (1 : E3 →L[ℝ] E3), BddBelow (energies .nonrelativistic sys (F '' Ω) 0))
+    (hb : ∀ᶠ (F : E3 →L[ℝ] E3) in 𝓝 (1 : E3 →L[ℝ] E3), BddBelow (energies .nonrelativistic sys (F '' Ω) 0))
     (S : ℝ) (𝒞 : (E3 →L[ℝ] E3) → Set (MixedState N sys.d)) (h𝒞 : IsStrainClass sys Ω S 𝒞)
     (h2 : StrainTwiceDiff (strainEnergy .nonrelativistic sys Ω 𝒞)) (ϱ : MixedState N sys.d) (hϱ : ϱ ∈ 𝒞 1) (K U : ℝ)
     (hKU : HasEnergies .nonrelativistic sys Ω ϱ K U) (hmin : strainEnergy .nonrelativistic sys Ω 𝒞 1 = K + U) :
@@ -299,7 +292,7 @@ theorem prove_thm_shear_nonrelativistic (sys : Matter N) (Ω : Set E3) (hΩ : Is
     U / V = 2 * u - 3 * P ∧ bulkModulus (dilationCurve E V) V ≤ 2 * P - 2 / 9 * u ∧
       shearModulus E V ≤ 12 / 5 * P - 14 / 15 * u ∧ longitudinalModulus E V ≤ 26 / 5 * P - 22 / 15 * u := by
   intro V E P u
-  obtain ⟨t, p, hPt, hM, hμ, hPp, -, hB, hp⟩ := shear_bounds .nonrelativistic sys Ω hΩ hbd hne (fun h ↦ nomatch h) (eventually_linear hb) S 𝒞 h𝒞
+  obtain ⟨t, p, hPt, hM, hμ, hPp, -, hB, hp⟩ := shear_bounds .nonrelativistic sys Ω hΩ hbd hne (fun h ↦ nomatch h) hb S 𝒞 h𝒞
     (E := E) rfl h2 hϱ hKU hmin (V := V) (P := P) rfl rfl
   have hp' := hp rfl
   have hu : u = K / V + U / V := by rw [← add_div, ← hmin]
